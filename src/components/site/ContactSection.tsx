@@ -6,7 +6,7 @@ function Missing({ label }: { label: string }) {
   return (
     <p className="text-sm text-ink-muted">
       {label}
-      <span className="ml-1 rounded-[4px] bg-paper-alt px-1.5 py-0.5 text-xs text-ink">
+      <span className="ml-1 rounded-[4px] bg-surface-container-lowest px-1.5 py-0.5 text-xs text-ink-muted">
         not published yet
       </span>
     </p>
@@ -45,7 +45,7 @@ export function ContactSection({
                 {contact.phone ? (
                   <a
                     href={`tel:${contact.phone}`}
-                    className="text-green-700 underline underline-offset-2"
+                    className="text-forest underline decoration-2 underline-offset-4"
                   >
                     {contact.phone}
                   </a>
@@ -62,7 +62,7 @@ export function ContactSection({
                 {contact.email ? (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="text-green-700 underline underline-offset-2"
+                    className="text-forest underline decoration-2 underline-offset-4"
                   >
                     {contact.email}
                   </a>
@@ -95,14 +95,14 @@ export function ContactSection({
       )}
 
       <div className="flex flex-col gap-6">
-        <div className="rounded-[12px] border border-line bg-paper-alt p-6">
-          <h3 className="text-lg font-semibold text-slate-900">How to reach the branch</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+        <div className="rounded-[12px] border border-outline-variant bg-surface-container-lowest p-6">
+          <h3 className="text-lg font-semibold text-on-primary">How to reach the branch</h3>
+          <p className="mt-2 text-sm leading-6 text-on-surface">
             Office-bearers keep regular hours at the branch office. Members and well-wishers are welcome
             to call, or to write to the Secretary about any matter the association handles.
           </p>
         </div>
-        <div className="relative h-[300px] w-full overflow-hidden rounded-[12px] border border-line shadow-sm sm:h-full sm:min-h-[250px]">
+        <div className="relative h-[300px] w-full overflow-hidden rounded-[12px] border border-outline-variant shadow-sm sm:h-full sm:min-h-[250px]">
           <iframe 
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d416.68989746560266!2d92.64113564959868!3d22.591868500000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30b2b3150360f05f%3A0x618ed8110363a4c7!2sBr.%20Y.C.A%20office%20Sumsilui%20(Telshosora)!5e1!3m2!1sen!2sin!4v1790494590851!5m2!1sen!2sin" 
             title="Google Maps location of Br. Y.C.A office Sumsilui"
