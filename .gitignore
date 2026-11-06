@@ -14,3 +14,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+
+# Raw Stitch screen markup pulled through the MCP. Regenerate with
+# scripts/stitch-unwrap-all.cjs; the derived digest in .verify is kept.
+.verify/stitch-screens/
