@@ -40,6 +40,11 @@ markup, not inferred from screen titles. Raw markup is cached in
 | 19 | Volunteer Shramdaan Certificate | `32eaee26…` | Print | gap (see §5) |
 | 20 | `yca.jpg` official seal | `13990556…` | Asset | `/yca.jpg` — in use in header, footer, hero |
 
+**All 20 entries are now inspected.** Twelve are cached as parsed HTML in
+`.verify/stitch-screens/` and digested into `.verify/stitch-digest.md`; the other
+seven (Notices, Donation Success, Badge, Receipt, Name Tags, Certificate, Pocket
+Schedule) were read in full from the MCP response and are summarised here.
+
 No admin screen exists anywhere in the project. All 15 admin screens the
 32-screen baseline expects are still undesigned.
 
@@ -243,6 +248,22 @@ checkbox. Actions: Submit Branch Delegation Dossier, **Save Provisional Draft
 
 ---
 
+### 3.12 Convocation Schedule `37b84abb…` → `/annual-meet-2027`
+The programme page the repo does not have yet: a four-day itinerary (Day 1
+Inauguration & Flagmast → Day 4 Elections & Valedictory) with **`switchDay(1–4)`
+day tabs** and a **`setViewMode('chronological'|'zones')` toggle** between the
+timeline and a venue-zone view; 27 named sessions across six headings; venue zone
+guide (Main Amphitheatre, Council Chamber, Cultural Pavilion, Sports Arena) with a
+campus map and navigation; security and logistics guidelines; presiding officers
+and secretariat block; **Download Complete PDF (4.2 MB)**; **Sync (.ics)**.
+
+- Repo has: `/annual-meet-2027` exists as a landing page; no session model.
+- **Gap:** the schedule itself is not stored anywhere — sessions, days, zones and
+  officers have no collection. The `.ics` export is genuinely implementable once
+  sessions exist (a real calendar file, not a button), and so is the PDF.
+
+---
+
 ## 4. Print artefacts (screens 13–19) — real features, not mockups
 
 Each carries an `@media print` block that hides chrome and re-flows to paper, plus
@@ -250,12 +271,13 @@ working controls:
 
 | Artefact | Physical spec | Actions found in markup |
 |---|---|---|
-| Delegate badge | 100×150 mm, dual-sided, PVC lanyard | `window.print()`, PDF download stub, cut/fold guides |
-| e-Receipt counterfoil | A4, Part A donor + Part B office, perforation | `window.print()`, **`downloadJsonLedger()` real JSON export**, clipboard |
-| Meal booklet | 10 coupons + stub | `window.print()`, zone/layout/diet filters |
-| Name tags + coupons | A4 batch, 2 delegates/sheet | print, `Export SVG/PDF`, three filters wired in JS |
-| Pocket schedule | folded brochure | print |
-| Shramdaan certificate | A4, double frame, rosettes | `window.print()`, `triggerPdfNotice()` toast, QR to `/verify/<id>` |
+| Delegate badge | 100×150 mm, dual-sided, PVC lanyard | `window.print()`, PDF download stub, cut/fold guides, zone-clearance matrix, barcode + QR, dual signatures |
+| e-Receipt counterfoil | A4, Part A donor + Part B office, perforation | `window.print()`, **`downloadJsonLedger()` real JSON export**, clipboard share, guilloche corner SVGs, MD5/SHA-256 lines |
+| 10-coupon meal booklet | Stapled booklet + stub | `window.print()`, zone/layout/diet filters |
+| Meal booklet, calibrated stub | Same sheet, 35 mm stub | print; **variant of the above with different stub geometry — the two disagree on coupon count and stub size** |
+| Name tags + coupons | A4 batch, 2 delegates/sheet | print, `Export SVG/PDF`, three working filters, dietary colour coding, volunteer SOP cards |
+| Pocket schedule / tri-fold brochure | A4 landscape 297×210 mm, 3 panels × 2 sides | `window.print()`, **`showSide('A'\|'B')` panel toggle**, a `beforeprint` hook that un-hides both sides so print always gets all six panels, fold-line guides at 99/198 mm, helpline list, campus zone map, four-day condensed itinerary, **fake "Vector PDF" `alert()`** |
+| Shramdaan certificate | A4, double frame, rosettes | `window.print()`, `triggerPdfNotice()` toast, QR to `/verify/<id>`, labour-hours valuation table (₹200/hour), three-tier privilege cards |
 
 **To make these work for real** the site needs: a print stylesheet per artefact,
 data pulled from the actual registration/donation/voucher records, a genuine
@@ -268,16 +290,19 @@ the brief forbids.
 
 ## 5. Feature totals
 
-- Screens inspected: **20** (19 designs + 1 asset).
-- Website pages designed: **11** (one is a success state). Admin: **0**.
-- Print artefacts: **6** (one has a calibration variant).
-- Distinct user actions named in the markup: **≈85** (filters, tabs, exports,
-  prints, downloads, enrolments, submissions, shares, view toggles, pagination).
-- Of those, actions the current site performs: **≈20** (search, pagination,
-  notice/works/finance/donate/registration basics, CSV export, admin CRUD).
-- Actions with no backend at all today: **≈60**, dominated by PDF/print
-  generation, grievance/proposal/volunteer/RTI intake, roster and dossier
-  exports, and every admin screen.
+- Screens inspected: **20 of 20** (19 designs + 1 asset). None remain unread.
+- Website pages designed: **12** (Home, Committee, Directory, Notices, Notice
+  Details, Works, Project Details, Finance, Contribute, Donation Success,
+  Registration, Convocation Schedule). Admin: **0**.
+- Print artefacts: **7** (badge, receipt, booklet, calibrated booklet variant,
+  name tags, tri-fold brochure, certificate).
+- Distinct user actions named in the markup: **≈95**, now including day tabs,
+  chronological/zonal view switching, `.ics` calendar sync, two-sided brochure
+  panel toggling and a `beforeprint` hook.
+- Of those, actions the current site performs: **≈22**.
+- Actions with no backend at all today: **≈73** — dominated by PDF/print
+  generation, the six civic intake flows, the meeting/resolution and schedule
+  models, and every admin screen.
 
 ---
 

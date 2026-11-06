@@ -1,3 +1,19 @@
+### 49th-annual-meet-amp-general-assembly-2027
+- H1: 49th Annual Meet & General Assembly 2027
+- H2 (6): Inauguration, Flag Hoisting & Heritage Plenary · Constitutional Assembly, Working Council & Traditional Sports · Socio-Cultural Festival, Civic Honor Awards & Grand Chhabang Feast · Triennial Executive Elections, Valedictory & Youth Torch Relay · Venue Zone Guide & Campus Logistics · Presiding Officers & Secretariat
+- H3 (27): Delegate Kit Collection & Biometric Turnstile Clearance · Ceremonial Hoisting of the YCA Flag & National Anthem · Grand Inaugural Convocation & Welcome Address · Keynote Symposium: 'Preserving Chakma Heritage, Language & Civic Rights in the 21st Century' · Inaugural Evening Cultural Panorama & Folk Songs Showcase · Morning Mass Drill & Youth Physical Display · Business Session I: Secretary General’s Biennial Report & Audited Ledgers · Traditional Chakma Sports Tournaments: 'Gudu' (Kabaddi), Wrestling & Archery · Closed Council Deliberations: Constitutional Amendments & Drafting · Campfire Youth Interaction & Traditional Chhabang Poetry Night · Traditional Weaving (Pinon-Hadi), Bamboo Craft & Culinary Expo · Memorial Lecture & Shramdaan Civic Honor Awards Ceremony · Grand Finals: Traditional Archery Championship & Gudu Trophy Match · Grand Community Chhabang Feast & Gala Cultural Night · Triennial Election of Branch Executive Committee (2027–2030) · Vote Counting & Formal Declaration of Results · Valedictory Plenary & Solemn Oath of Office Administration · Ceremonial Flag Retreat, Solidarity Hymn & Youth Torch Relay · Main Amphitheatre · Council Chamber · Cultural Pavilion · Sports Arena · Precinct Navigation & Campus Map · Security & Logistics Guidelines · Adv. R. K. Chakma · Nihar Kanti Chakma · Smt. Subarna Chakma
+- Buttons (9): picture_as_pdf Download Complete PDF (4.2 MB) · event_repeat Sync (.ics) · map Arena Map · Day 1 — 12 Jan 2027 Inauguration & Flagmast · Day 2 — 13 Jan 2027 Assembly & Gudu Sports · Day 3 — 14 Jan 2027 Cultural Festival & Feast · Day 4 — 15 Jan 2027 Elections & Valedictory · schedule Chronological · domain Zonal
+- Inputs (0): 
+- Selects: -
+- Textareas: 0
+- Table columns: -
+- onclick handlers: switchDay(1) ; switchDay(2) ; switchDay(3) ; switchDay(4) ; setViewMode('chronological') ; setViewMode('zones')
+- JS features: -
+- Print stylesheet: false · Images: 5 (external 5)
+- Icons used (27): lock, search, verified_user, calendar_month, location_on, picture_as_pdf, event_repeat, map, schedule, domain, badge, flag, mic, restaurant, school, theater_comedy, outdoor_grill, mic_external_on, palette, sports_kabaddi, location_searching, pin_drop, security, check_circle, block, assignment_turned_in, account_balance
+- data-path targets: admin-portal, home, about, committee, members, notices, works, gallery, finance, annual-meet-2027-delegate-registration, resources-and-governance, contribute-donate, annual-reports, press-releases, contributions-register, procurement-notices, cultural-programme, contact, privacy-policy, terms-of-use, publication-policy
+- Type roles present: body-md, label-caps, title-editorial, label-table, data-mono, body-sm, headline-lg, headline-md, headline-sm, body-lg
+
 ### annual-meet-2027-delegate-amp-branch-registratio
 - H1: Annual Meet 2027 — Delegate & Branch Registration
 - H2 (5): Branch Identification & Civic Affiliation · Authorizing Office-Bearer Credentials · Delegation Composition & Quota Headcount · Logistics, Quarters & Dietary Protocol · Official Declaration & Branch Seal Certification
@@ -14,7 +30,7 @@
 - data-path targets: admin-portal, home, about, committee, members, notices, works, gallery, finance, annual-meet-2027-delegate-registration, resources-and-governance, contribute-donate, annual-reports, press-releases, contributions-register, procurement-notices, cultural-programme, contact, privacy-policy, terms-of-use, publication-policy
 - Type roles present: body-md, label-caps, title-editorial, label-table, body-sm, data-mono, headline-lg, body-lg, headline-md, headline-sm, display-hero
 
-### annual-meet-2027-official-delegate-10-coupon-mea
+### annual-meet-2027-official-delegate-10-coupon-mea-1
 - H1: Annual Meet 2027 — Official Delegate 10-Coupon Meal Booklet & Voucher Sheets
 - H2 (3): BR. ANIL KANTI CHAKMA · SR. SUPRIYA CHAKMA · 10-Coupon Booklet Binding & Kitchen Validation Protocols
 - H3 (0): 
@@ -29,6 +45,22 @@
 - Icons used (12): verified, print, download, info, crop, content_cut, qr_code_2, stars, workspace_premium, assignment_turned_in, menu_book, qr_code_scanner
 - data-path targets: home, executive-committee, member-directory, annual-meet-2027, notices, projects, finance, community-fund
 - Type roles present: body-md, label-caps, title-editorial, headline-md, body-sm, data-mono, label-table, headline-sm
+
+### annual-meet-2027-official-delegate-10-coupon-mea
+- H1: Annual Meet 2027 — Official Delegate 10-Coupon Meal Booklet & Voucher Sheets
+- H2 (4): BR. ANIL KANTI CHAKMA · SR. SUPRIYA CHAKMA · 10-Coupon Booklet Binding & Kitchen Validation Protocols · ${pair.s1.name}
+- H3 (3): Multi-Page Batch PDF & Print Compiler · Delegate Roster CSV Bulk Importer · Delegate Batch Customizer & Live Voucher Injector
+- Buttons (22): cloud_upload Bulk CSV Import Roster (6) · badge Batch Customize Delegates 5 in Roster · print Print Booklet Sheets (Ctrl+P) · download Export Booklet SVG / PDF · picture_as_pdf Export All Batches PDF 3 Sheets · close · Cancel · preview Preview Multi-Page Canvas · picture_as_pdf Print / Export Multi-Page PDF · download Download Sample Template · Parse Pasted Data · sync Apply to Booklets · chevron_left Prev · Next chevron_right · close Hide Panel · Exec Corps · Lawngtlai Youth · Kamalanagar Council · + Add · Reset Defaults · print Print Synced Booklets · picture_as_pdf Print / Export All Batches PDF
+- Inputs (15): text · radio · number · customRangeStart · number · customRangeEnd · file · csvFileInput · text · quickName · Full Name · text · quickId · ID (e.g. DEL-2027-05) · text · s1_name · text · s1_id · text · s1_role · text · s1_zone · text · s2_name · text · s2_id · text · s2_role · text · s2_zone
+- Selects: zoneFilter: All Delegations (Master Sheet) | Sumsilui Host Branch (Zone A) | Kamalanagar CADC Zone-I & II | Borapansury Delegation (Sector 3) | Chawngte Sub-Divisional Council | Aizawl Capital City Chapter ||| layoutToggle: 10-Coupon Perforated Meal Booklet (Staple/Binding Stub) | Combo Sheet: Delegate Pass + Coupon Strip | Compact Pocket Booklet (Folded) ||| dietFilter: All Diets (Color Coded) | General Non-Veg (Poultry/Fish) | Vegetarian Pure Ahimsa | Executive & Bhikkhu Sangha Dining Hall ||| quickDiet: General Non-Veg | Pure Ahimsa Veg | VIP • Ahimsa Veg | Royal Non-Veg ||| s1_diet: General Non-Veg | Pure Ahimsa Veg | VIP • Ahimsa Veg ||| s2_diet: General Non-Veg | Pure Ahimsa Veg | VIP • Ahimsa Veg
+- Textareas: 1
+- Table columns: [# | Delegate Name | ID Serial | Category / Role | Dietary Allocation | Council / Zone]
+- onclick handlers: openCsvModal() ; toggleCustomizerPanel() ; window.print() ; openBatchPdfModal() ; closeBatchPdfModal() ; executeBatchPrintOrPdf(false) ; executeBatchPrintOrPdf(true) ; closeCsvModal() ; downloadSampleCsv() ; document.getElementById('csvFileInput').click() ; parsePastedCsv() ; applyCsvToBooklets() ; prevBatchPage() ; nextBatchPage() ; loadPreset('exec') ; loadPreset('youth') ; loadPreset('kamala') ; addQuickDelegate() ; resetDefaultDelegatePair()
+- JS features: window.print(), client-side filtering
+- Print stylesheet: true · Images: 8 (external 8)
+- Icons used (24): verified, cloud_upload, badge, print, download, picture_as_pdf, info, close, check_circle, preview, upload_file, sync, tune, chevron_left, chevron_right, crop, straighten, content_cut, qr_code_2, stars, workspace_premium, assignment_turned_in, menu_book, qr_code_scanner
+- data-path targets: home, executive-committee, member-directory, annual-meet-2027, notices, projects, finance, community-fund
+- Type roles present: body-md, label-caps, title-editorial, headline-md, body-sm, data-mono, headline-sm, label-table
 
 ### annual-public-finance-amp-statutory-audit-ledger
 - H1: Annual Public Finance & Statutory Audit Ledger
