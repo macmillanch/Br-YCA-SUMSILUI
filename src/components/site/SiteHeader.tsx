@@ -94,7 +94,7 @@ export async function SiteHeader() {
               width={64}
               height={64}
               priority
-              className="h-8 w-8 shrink-0 rounded-full bg-surface object-cover"
+              className="h-8 w-8 shrink-0 rounded-round-card bg-surface object-cover"
             />
             <span className="flex flex-col">
               <span className="font-title-editorial text-title-editorial leading-tight tracking-tight text-primary">

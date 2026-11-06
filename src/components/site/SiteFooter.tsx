@@ -41,13 +41,13 @@ export async function SiteFooter() {
         <div className="grid grid-cols-12 gap-gutter">
           <div className="col-span-12 pr-space-lg md:col-span-4">
             <div className="mb-space-md flex items-center gap-space-sm">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-surface-container-lowest p-1">
+              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-round-card bg-surface-container-lowest p-1">
                 <Image
                   src="/yca.jpg"
                   alt="Official seal of the Young Chakma Association, Mizoram."
                   width={40}
                   height={40}
-                  className="h-full w-full rounded-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </span>
               <span className="flex flex-col">

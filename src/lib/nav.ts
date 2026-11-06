@@ -2,13 +2,21 @@ import type { Role } from "@/lib/types";
 
 export type NavItem = { href: string; label: string };
 
+/**
+ * The bar under the masthead. Stitch drew ten entries; these are the ones this
+ * repository actually serves, in the same order and with the same names where
+ * the route means the same thing — the office-bearers and the membership
+ * register are two different pages here, so they read as two different links.
+ */
 export const PUBLIC_NAV: readonly NavItem[] = [
   { href: "/about", label: "About" },
-  { href: "/executive-members", label: "Members" },
+  { href: "/executive-members", label: "Committee" },
+  { href: "/members", label: "Members" },
   { href: "/notices", label: "Notices" },
   { href: "/works", label: "Works" },
-  { href: "/annual-meet-2027", label: "Annual Meet" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/finance", label: "Finance" },
+  { href: "/annual-meet-2027", label: "Annual Meet" },
   { href: "/contact", label: "Contact" },
 ];
 

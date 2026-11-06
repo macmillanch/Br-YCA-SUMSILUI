@@ -33,17 +33,20 @@ export function Hero({ introduction }: { introduction: string | null }) {
 
       <div className="container-page relative z-20 flex flex-col items-center pb-space-3xl pt-44 text-center">
         <div className="mb-space-lg flex flex-col items-center">
-          <span className="mb-space-md flex h-24 w-24 items-center justify-center rounded-full bg-surface-container-lowest p-2 shadow-2xl">
+          {/* Stitch's own `rounded-full` is a 12px corner, not a circle, so
+              the seal sits in a white badge tile — which is what its render
+              shows — and the art is contained, never cropped. */}
+          <span className="mb-space-md flex h-24 w-24 items-center justify-center rounded-round-card bg-surface-container-lowest p-2 shadow-2xl">
             <Image
               src="/yca.jpg"
               alt="Official seal of the Young Chakma Association, Mizoram: a lit oil lamp on a red field within a green ring."
               width={88}
               height={88}
               priority
-              className="h-full w-full rounded-full object-cover"
+              className="h-full w-full object-contain"
             />
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-on-primary/10 px-space-md py-1.5 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 rounded-round-card bg-on-primary/10 px-space-md py-1.5 backdrop-blur-md">
             <span
               aria-hidden
               className="inline-block h-2 w-2 rounded-full bg-secondary-fixed"
