@@ -71,7 +71,7 @@ export default async function GalleryPage() {
           <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
             {album.photos.map(({ at, photo }) => (
               <li key={`${photo.album}-${photo.imageUrl}`} className="mb-5 break-inside-avoid">
-                <figure className="overflow-hidden rounded-[12px] border border-line bg-paper-alt">
+                <figure className="overflow-hidden rounded-[12px] border border-outline-variant bg-surface-container-low">
                   {/* A real link to the larger copy, which is where the viewer
                       opens from. The number is how it knows which picture. */}
                   <a href={photo.fullUrl} data-photo={at} className="block">
