@@ -12,6 +12,44 @@ export const PUBLIC_NAV: readonly NavItem[] = [
   { href: "/contact", label: "Contact" },
 ];
 
+/**
+ * The footer's grouped columns, in the shape Stitch drew: the sections people
+ * came for, then the records, then where the money went, then the meet.
+ *
+ * Every href here is a route this repository actually serves. Stitch's own
+ * footer links to `href="#"` placeholders for pages that were never built
+ * (Governance, Annual Reports, Privacy Policy); reproducing those as dead links
+ * would be a design that lies about what the site contains, so they wait until
+ * the pages exist.
+ */
+export const FOOTER_GROUPS: readonly { title: string; links: readonly NavItem[] }[] = [
+  {
+    title: "Records",
+    links: [
+      { href: "/notices", label: "Notices & resolutions" },
+      { href: "/press-releases", label: "Press releases" },
+      { href: "/works", label: "Works & projects" },
+      { href: "/gallery", label: "Photo gallery" },
+    ],
+  },
+  {
+    title: "Transparency",
+    links: [
+      { href: "/finance", label: "Public finances" },
+      { href: "/donate", label: "Contribute & donate" },
+      { href: "/members", label: "Member directory" },
+    ],
+  },
+  {
+    title: "Annual Meet 2027",
+    links: [
+      { href: "/annual-meet-2027", label: "The convention" },
+      { href: "/annual-meet-2027/register", label: "Delegate registration" },
+      { href: "/contact", label: "Reception desk" },
+    ],
+  },
+];
+
 
 
 /**

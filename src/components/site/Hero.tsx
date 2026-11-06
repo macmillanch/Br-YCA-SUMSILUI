@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -5,55 +6,76 @@ import { Button } from "@/components/ui/Button";
  * them. Until they have, the line says what this website does — a claim the page
  * can make for itself — rather than a mission statement written on the branch's
  * behalf and marked up as though the branch had issued it.
+ *
+ * The band bleeds up under the fixed masthead the way Stitch drew it, so the
+ * deep forest runs to the top of the viewport and the seal sits in the middle
+ * of it. Stitch's hero also carried a three-up strip of institutional figures
+ * ("46+ Years", "100% Verified"); those are counts the homepage has to read from
+ * the database, so they wait until this component is given the numbers rather
+ * than being typed in as decoration.
  */
 export function Hero({ introduction }: { introduction: string | null }) {
   return (
-    <section 
-      aria-labelledby="hero-title" 
-      className="relative border-b border-line bg-green-950 text-white overflow-hidden"
+    <section
+      aria-labelledby="hero-title"
+      className="relative -mt-28 w-full overflow-hidden bg-primary text-on-primary"
     >
-      {/* Background Image with Overlays */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/yca_hero_bg.jpg"
-          alt="Members Group Photo Background"
-          className="h-full w-full object-cover object-center"
-        />
-        {/* Gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-green-950 via-green-950/80 to-transparent sm:w-1/2"></div>
-        <div className="absolute inset-0 bg-black/10"></div>
-      </div>
+      {/* Ambient depth, as Stitch composed it: a graded forest field rather
+          than a photograph behind the words. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-primary via-primary-container/85 to-primary"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-32 -top-24 z-10 h-96 w-96 rounded-full bg-secondary/10 blur-3xl"
+      />
 
-      <div className="container-page relative z-10 py-16 md:py-24 lg:py-32">
-        <div className="max-w-sm">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-green-100/90">
-            Est. 1978 &middot; Mizoram
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-4 font-display text-[32px] leading-[1.1] text-white sm:text-5xl md:text-6xl drop-shadow-md"
-          >
-            Young Chakma Association
-            <span className="mt-3 block text-lg font-medium text-green-100 sm:text-xl drop-shadow-sm">
-              Sumsilui Branch &middot; Mizoram
+      <div className="container-page relative z-20 flex flex-col items-center pb-space-3xl pt-44 text-center">
+        <div className="mb-space-lg flex flex-col items-center">
+          <span className="mb-space-md flex h-24 w-24 items-center justify-center rounded-full bg-surface-container-lowest p-2 shadow-2xl">
+            <Image
+              src="/yca.jpg"
+              alt="Official seal of the Young Chakma Association, Mizoram: a lit oil lamp on a red field within a green ring."
+              width={88}
+              height={88}
+              priority
+              className="h-full w-full rounded-full object-cover"
+            />
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-on-primary/10 px-space-md py-1.5 backdrop-blur-md">
+            <span
+              aria-hidden
+              className="inline-block h-2 w-2 rounded-full bg-secondary-fixed"
+            />
+            <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-primary">
+              Young Chakma Association · Sumsilui Branch · Estd. 1978
             </span>
-          </h1>
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-green-50 drop-shadow-sm">
-            {introduction ??
-              "The branch's notices, works and accounts appear here as its office-bearers record them."}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="/notices" size="lg" variant="inverse" className="shadow-lg">
-              Read latest notices
-            </Button>
-            <Button 
-              href="/works" 
-              size="lg" 
-              className="bg-white/10 text-white hover:bg-white/20 backdrop-blur-md border border-white/20 shadow-lg transition-colors"
-            >
-              See our works
-            </Button>
-          </div>
+          </span>
+        </div>
+
+        <h1
+          id="hero-title"
+          className="mb-space-md max-w-4xl font-display-hero text-display-hero-mobile leading-tight tracking-tight text-on-primary md:text-display-hero"
+        >
+          Young Chakma Association
+          <span className="mt-3 block font-headline-md text-headline-md text-on-primary-container">
+            Sumsilui Branch · Mizoram
+          </span>
+        </h1>
+
+        <p className="mb-space-xl max-w-2xl font-body-lg text-body-lg leading-relaxed text-on-primary-container">
+          {introduction ??
+            "The branch's notices, works and accounts appear here as its office-bearers record them."}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-space-md">
+          <Button href="/notices" size="lg" variant="inverse">
+            Read latest notices
+          </Button>
+          <Button href="/works" size="lg" variant="ghostInverse">
+            See our works
+          </Button>
         </div>
       </div>
     </section>

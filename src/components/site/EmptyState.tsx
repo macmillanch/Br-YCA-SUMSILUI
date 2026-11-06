@@ -8,12 +8,14 @@ export function EmptyState({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="rounded-[12px] border border-dashed border-line bg-paper-alt p-8">
-      <h2 className="text-lg">{title}</h2>
-      <p className="mt-2 max-w-prose text-sm leading-6 text-ink-muted">{body}</p>
+    <div className="rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-space-lg shadow-card">
+      <h2 className="font-headline-sm text-headline-sm text-primary">{title}</h2>
+      <p className="mt-2 max-w-prose font-body-md text-body-md leading-relaxed text-on-surface-variant">
+        {body}
+      </p>
       {action ? (
-        <p className="mt-4 text-sm">
-          <a href={action.href} className="text-green-700 underline underline-offset-2">
+        <p className="mt-4 font-label-caps text-label-caps uppercase tracking-wider">
+          <a href={action.href} className="text-forest underline decoration-2 underline-offset-4">
             {action.label}
           </a>
         </p>
@@ -36,13 +38,18 @@ export function SectionUnavailable({ what, many = true }: { what: string; many?:
   return (
     <p
       role="status"
-      className="rounded-[12px] border border-dashed border-line bg-paper-alt p-6 text-sm text-ink-muted"
+      className="rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-space-lg font-body-md text-body-md text-on-surface-variant shadow-card"
     >
       {what} {many ? "are" : "is"} temporarily unavailable — please try again.
     </p>
   );
 }
 
+/**
+ * The page opening Stitch gives every interior screen: an eyebrow set as a
+ * label chip on the canvas, the page's name in the headline role, and the
+ * description in body-lg beneath it — no rule, no background band.
+ */
 export function PageHeader({
   title,
   description,
@@ -53,13 +60,22 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <header className="border-b border-line pb-6">
+    <header className="flex flex-col gap-space-sm">
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green-700">{eyebrow}</p>
+        <span className="inline-flex w-fit items-center gap-2 rounded-editorial bg-surface-container px-space-sm py-1">
+          <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-primary" />
+          <span className="font-label-caps text-label-caps uppercase tracking-wider text-primary">
+            {eyebrow}
+          </span>
+        </span>
       ) : null}
-      <h1 className="mt-1 text-3xl leading-tight sm:text-[36px]">{title}</h1>
+      <h1 className="max-w-4xl font-headline-lg-mobile text-headline-lg-mobile tracking-tight text-primary md:font-headline-lg md:text-headline-lg">
+        {title}
+      </h1>
       {description ? (
-        <p className="mt-3 max-w-prose text-[15px] leading-7 text-ink-muted">{description}</p>
+        <p className="max-w-3xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant">
+          {description}
+        </p>
       ) : null}
     </header>
   );

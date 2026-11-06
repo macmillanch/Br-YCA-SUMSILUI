@@ -69,7 +69,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1">
+        {/* The masthead is fixed, so the page starts below its 112px of strip
+            and bar. The hero pulls itself back up to bleed under it. */}
+        <main id="main" className="flex-1 pt-28">
           {children}
         </main>
         <SiteFooter />

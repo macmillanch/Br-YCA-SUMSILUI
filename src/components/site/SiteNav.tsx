@@ -58,32 +58,28 @@ export function SiteNav({ links }: { links: readonly NavItem[] }) {
 
   return (
     <>
-      <nav aria-label="Main" className="ml-auto hidden md:block">
-        <ul className="flex items-center gap-6">
+      {/* Stitch sets the bar's routes in Inter label caps, letter-spaced and
+          uppercase, and marks the current one with a 2px underline in the
+          deep forest rather than a colour shift alone. The office entrance
+          lives in the strip above, so the list carries only the site's
+          sections. */}
+      <nav aria-label="Main" className="hidden h-full min-w-0 flex-1 md:block">
+        <ul className="flex h-full items-center gap-space-md overflow-x-auto">
           {links.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="h-full">
               <Link
                 href={item.href}
                 aria-current={isActive(item, pathname) ? "page" : undefined}
-                className={`text-sm font-medium hover:underline md:py-2 ${
+                className={`flex h-full items-center border-b-2 px-1 font-label-table text-label-table uppercase transition-colors ${
                   isActive(item, pathname)
-                    ? "text-green-500 underline decoration-2 underline-offset-4"
-                    : "text-green-900 hover:text-green-500"
+                    ? "border-primary font-bold text-primary"
+                    : "border-transparent text-on-surface-variant hover:text-primary"
                 }`}
               >
                 {item.label}
               </Link>
             </li>
           ))}
-
-          <li>
-            <Link
-              href="/admin"
-              className="rounded-[4px] border border-green-900/20 bg-green-50 px-3.5 py-2 text-sm font-semibold text-green-900 hover:bg-green-100"
-            >
-              Sign in
-            </Link>
-          </li>
         </ul>
       </nav>
 
@@ -92,7 +88,7 @@ export function SiteNav({ links }: { links: readonly NavItem[] }) {
         aria-expanded={open}
         aria-controls="site-navigation"
         onClick={() => setOpen((value) => !value)}
-        className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-line text-green-900 md:hidden"
+        className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-outline-variant text-primary md:hidden"
       >
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <svg aria-hidden focusable="false" width="22" height="22" viewBox="0 0 22 22">
@@ -111,14 +107,14 @@ export function SiteNav({ links }: { links: readonly NavItem[] }) {
         aria-modal="true"
         aria-label="Site navigation"
         hidden={!open}
-        className="fixed inset-0 z-40 flex flex-col bg-paper md:hidden"
+        className="fixed inset-0 z-40 flex flex-col bg-canvas md:hidden"
       >
-        <div className="flex items-center justify-between border-b border-line px-4 py-3">
-          <span className="font-display text-base font-semibold text-green-900">Menu</span>
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <span className="font-title-editorial text-title-editorial text-primary">Menu</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-line text-green-900"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-outline-variant text-primary"
           >
             <span className="sr-only">Close menu</span>
             <svg aria-hidden focusable="false" width="20" height="20" viewBox="0 0 22 22">
@@ -127,16 +123,16 @@ export function SiteNav({ links }: { links: readonly NavItem[] }) {
           </button>
         </div>
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-2">
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-border">
             {links.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item, pathname) ? "page" : undefined}
-                  className={`block py-4 text-base ${
+                  className={`block py-4 font-body-md text-body-md ${
                     isActive(item, pathname)
-                      ? "border-l-2 border-green-500 pl-3 font-semibold text-green-500"
-                      : "font-medium text-green-900"
+                      ? "border-l-2 border-primary pl-3 font-semibold text-primary"
+                      : "text-on-surface-variant"
                   }`}
                 >
                   {item.label}
@@ -144,7 +140,7 @@ export function SiteNav({ links }: { links: readonly NavItem[] }) {
               </li>
             ))}
             <li>
-              <Link href="/admin" className="block py-4 text-sm text-ink-muted">
+              <Link href="/admin" className="block py-4 font-label-caps text-label-caps uppercase tracking-wider text-muted">
                 Office-bearer sign in
               </Link>
             </li>
