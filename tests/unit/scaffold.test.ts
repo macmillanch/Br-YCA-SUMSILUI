@@ -137,11 +137,26 @@ describe("design tokens", () => {
 });
 
 describe("root layout", () => {
-  it("self-hosts Fraunces and Public Sans instead of requesting Google Fonts at runtime", () => {
+  /**
+   * Stitch sets its headings in Playfair Display, its prose in Plus Jakarta
+   * Sans and its labels and figures in Inter. `next/font` fetches them at
+   * build time, so the site ships the faces rather than asking Google at
+   * runtime for a visitor in Lunglei.
+   */
+  it("self-hosts the Stitch typefaces instead of requesting Google Fonts at runtime", () => {
     expect(layout).toContain("next/font/google");
-    expect(layout).toContain("Fraunces");
-    expect(layout).toContain("Public_Sans");
+    expect(layout).toContain("Playfair_Display");
+    expect(layout).toContain("Plus_Jakarta_Sans");
+    expect(layout).toContain("Inter");
+    expect(layout).not.toContain("Fraunces");
+    expect(layout).not.toContain("Public_Sans");
     expect(layout).not.toContain("fonts.googleapis.com");
+  });
+
+  it("hands all three faces to the token layer", () => {
+    for (const variable of ["--font-playfair", "--font-jakarta", "--font-inter"]) {
+      expect(layout).toContain(variable);
+    }
   });
 
   it("offers a skip link and one main landmark", () => {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Inter, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -11,15 +11,27 @@ import { SiteFooter } from "@/components/site/SiteFooter";
  */
 export const revalidate = 300;
 
-const fraunces = Fraunces({
+/**
+ * The three faces Stitch's screens are set in: Playfair Display for the
+ * headings, Plus Jakarta Sans for prose and interface, Inter for the labels and
+ * figures of a ledger. Fetched at build time by `next/font`, so a visitor gets
+ * them from this origin instead of waiting on Google.
+ */
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const publicSans = Public_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-public-sans",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -45,11 +57,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${publicSans.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+    <html
+      lang="en"
+      className={`${playfair.variable} ${jakarta.variable} ${inter.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col bg-canvas font-body-md text-body-md text-on-surface antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-green-900"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary"
         >
           Skip to content
         </a>
