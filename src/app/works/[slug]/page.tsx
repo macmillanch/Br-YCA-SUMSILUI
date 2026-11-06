@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { SectionUnavailable } from "@/components/site/EmptyState";
 import { longDate } from "@/lib/dates";
-import { getWorkBySlug, getWorks, STATUS_LABEL } from "@/lib/content";
+import { STATUS_LABEL } from "@/lib/labels";
+import { getWorkBySlug, getWorks } from "@/lib/content";
 import { formatPaise } from "@/lib/money";
 import { isOverspent, shareBarWidth, shareCaption, spendLine } from "@/lib/project-spend";
 
@@ -57,25 +58,56 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <article className="container-page max-w-3xl py-10">
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Gazette header: status badge + location */}
+      <header className="mb-8 border-b border-outline-variant pb-6 flex flex-wrap items-start justify-between gap-4">
         <Badge tone={project.status === "deferred" ? "red" : "green"}>
           {STATUS_LABEL[project.status]}
         </Badge>
-        {project.location ? <span className="text-sm text-ink-muted">{project.location}</span> : null}
-      </div>
+        {project.location ? (
+          <span className="rounded-editorial bg-surface-container px-space-sm py-1 font-label-caps text-label-caps uppercase tracking-wider text-muted">
+            {project.location}
+          </span>
+        ) : null}
+      </header>
 
-      <h1 className="mt-4 text-3xl leading-tight sm:text-[38px]">{project.title}</h1>
-      <p className="mt-4 text-[15px] leading-7">{project.description}</p>
+      <h1 className="mb-6 text-3xl leading-tight sm:text-[38px]">{project.title}</h1>
+      <p className="mb-8 text-[15px] leading-7 text-on-surface-variant">{project.description}</p>
 
-      {project.startDate || project.targetDate || project.completedDate ? (
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
-          {project.startDate ? <li>Started {longDate(project.startDate)}</li> : null}
-          {project.targetDate ? <li>Target {longDate(project.targetDate)}</li> : null}
-          {project.completedDate ? <li>Completed {longDate(project.completedDate)}</li> : null}
-          {project.beneficiaries > 0 ? (
-            <li>{project.beneficiaries} beneficiaries</li>
+      {project.startDate || project.targetDate || project.completedDate || project.beneficiaries > 0 ? (
+        <dl className="mb-8 grid gap-3 rounded-lg border border-outline-variant bg-surface-container-low p-space-md sm:grid-cols-3 text-sm">
+          {project.startDate ? (
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-label-caps text-label-caps uppercase tracking-wider text-muted">
+                Started
+              </dt>
+              <dd className="font-medium text-ink">{longDate(project.startDate)}</dd>
+            </div>
           ) : null}
-        </ul>
+          {project.targetDate ? (
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-label-caps text-label-caps uppercase tracking-wider text-muted">
+                Target date
+              </dt>
+              <dd className="font-medium text-ink">{longDate(project.targetDate)}</dd>
+            </div>
+          ) : null}
+          {project.completedDate ? (
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-label-caps text-label-caps uppercase tracking-wider text-muted">
+                Completed
+              </dt>
+              <dd className="font-medium text-ink">{longDate(project.completedDate)}</dd>
+            </div>
+          ) : null}
+          {project.beneficiaries > 0 ? (
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-label-caps text-label-caps uppercase tracking-wider text-muted">
+                Beneficiaries
+              </dt>
+              <dd className="font-medium text-ink">{project.beneficiaries}</dd>
+            </div>
+          ) : null}
+        </dl>
       ) : null}
 
       <div className="mt-8">
