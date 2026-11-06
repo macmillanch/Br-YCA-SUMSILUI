@@ -1,82 +1,279 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────────────────
+ * Br. YCA Sumsilui — design foundation
+ *
+ * Two things meet here. Stitch is the visual authority: its screens are built
+ * from role tokens (`bg-primary`, `text-on-surface-variant`, `font-label-caps`,
+ * `px-gutter`), so those roles are registered here and a ported screen's
+ * classes resolve instead of quietly doing nothing. Option B is the colour
+ * authority: the nine approved YCA hexes are the only brand colours in the
+ * system, and each Stitch role lands on one of them.
+ *
+ * Where Stitch has a role the approved palette does not name — a light green
+ * for text on deep forest, the fifth step of a neutral band — the value is
+ * derived from an approved hex rather than picked, and marked "derived". Every
+ * derived value below is a tint or shade of one of the nine, never a new hue.
+ * ───────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Vibrant logo-matched palette */
-  --color-green-900: #013f23;
-  --color-green-700: #047857;
-  --color-green-500: #10b981;
-  --color-green-100: #d1fae5;
-  --color-red-700: #e11d48;
-  --color-red-100: #ffe4e6;
-  
-  /* Modern neutrals */
-  --color-ink: #0f172a;
-  --color-ink-muted: #64748b;
-  
-  /* Glassmorphic bases */
-  --color-paper: rgba(255, 255, 255, 0.75);
-  --color-paper-alt: rgba(248, 250, 252, 0.55);
-  --color-line: rgba(226, 232, 240, 0.8);
+  /* The approved Option B palette, by its own name. These nine are the brand. */
+  --color-brand: #00923F;
+  --color-forest-deep: #043D25;
+  --color-forest: #075C35;
+  --color-brand-red: #DA251C;
+  --color-ink: #1F1A17;
+  --color-canvas: #FAFAF7;
+  --color-surface: #FFFFFF;
+  --color-border: #E3E6E1;
+  --color-muted: #69736B;
 
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Support tones the palette defines but Stitch's roles need by name. */
+  --color-green-tint: #EEF6F0;
+  --color-red-tint: #FBE4E2;
+  --color-border-strong: #C7CFC8;
+
+  /* ── Stitch roles, pointed at the palette ──────────────────────────────
+   * Stitch's own greens are #004224 and #075c35; the second is already the
+   * official forest green and the first is close enough that #043D25 replaces
+   * it without moving the design.
+   */
+  --color-primary: #043D25;
+  --color-primary-container: #075C35;
+  --color-on-primary: #FFFFFF;
+  /* derived: light green that reads on both forest greens (8.4:1 / 5.5:1) */
+  --color-on-primary-container: #B8DFC3;
+  --color-primary-fixed: #B8DFC3;
+  --color-primary-fixed-dim: #8FC7A1;
+  --color-on-primary-fixed: #043D25;
+  --color-on-primary-fixed-variant: #075C35;
+  --color-inverse-primary: #B8DFC3;
+
+  --color-secondary: #00923F;
+  --color-secondary-container: #EEF6F0;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #075C35;
+  --color-secondary-fixed: #B8DFC3;
+  --color-secondary-fixed-dim: #8FC7A1;
+  --color-on-secondary-fixed: #043D25;
+  --color-on-secondary-fixed-variant: #075C35;
+
+  /* Stitch's tertiary is its official red, and its error is a softer one; both
+   * become the approved YCA red so an alert is the same colour everywhere. */
+  --color-tertiary: #DA251C;
+  --color-on-tertiary: #FFFFFF;
+  /* derived: shade of #DA251C deep enough to hold white at 7.5:1 */
+  --color-tertiary-container: #A61B15;
+  --color-on-tertiary-container: #FBE4E2;
+  --color-tertiary-fixed: #FBE4E2;
+  --color-tertiary-fixed-dim: #F3B9B5;
+  --color-on-tertiary-fixed: #7A150F;
+  --color-on-tertiary-fixed-variant: #A61B15;
+
+  --color-error: #DA251C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FBE4E2;
+  /* derived: shade of #DA251C for text on the red tint (8.8:1) */
+  --color-on-error-container: #7A150F;
+
+  --color-background: #FAFAF7;
+  --color-on-background: #1F1A17;
+  --color-surface-bright: #FFFFFF;
+  --color-on-surface: #1F1A17;
+  --color-on-surface-variant: #69736B;
+  --color-surface-tint: #075C35;
+  --color-inverse-surface: #1F1A17;
+  --color-inverse-on-surface: #FAFAF7;
+
+  /* Neutral bands. Stitch ramps warm (#fdf1ec → #ebe0db) because its canvas was
+   * a warm cream; Option B's canvas is #FAFAF7 and its border #E3E6E1, so the
+   * ramp is interpolated between those two and keeps the same five steps.
+   */
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F4F6F3;
+  --color-surface-container: #EEF1ED;
+  --color-surface-container-high: #E9ECE8;
+  --color-surface-container-highest: #E3E6E1;
+  --color-surface-variant: #E3E6E1;
+  --color-surface-dim: #E3E6E1;
+
+  --color-outline: #69736B;
+  --color-outline-variant: #C7CFC8;
+
+  /* ── Names the site has always used, re-pointed at the palette ─────────
+   * Over a thousand class references across the existing pages read these.
+   * They stay, so no page has to be rewritten before its own turn comes.
+   */
+  --color-green-900: #043D25;
+  --color-green-700: #075C35;
+  --color-green-500: #00923F;
+  --color-green-100: #EEF6F0;
+  --color-red-700: #DA251C;
+  --color-red-100: #FBE4E2;
+  --color-ink-muted: #69736B;
+  --color-paper: #FFFFFF;
+  --color-paper-alt: #FAFAF7;
+  --color-line: #E3E6E1;
+
+  /* ── Spacing, as Stitch composes it ─────────────────────────────────── */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-2xl: 4rem;
+  --spacing-space-3xl: 6rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin: 2.5rem;
+  --spacing-margin-mobile: 1rem;
+
+  /* ── Radii. Stitch's `full` is a 12px corner, not a circle, so it takes
+   * its own name here and `rounded-full` keeps meaning round — the logo and
+   * every avatar on the site depend on that.
+   */
+  --radius-editorial: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-round-card: 0.75rem;
+
+  /* ── Shadows, tinted with the official ink rather than neutral black ── */
+  --shadow-card: 0 1px 3px rgba(31, 26, 23, 0.04);
+  --shadow-sm: 0 1px 3px rgba(31, 26, 23, 0.06);
+  --shadow-md: 0 4px 12px rgba(31, 26, 23, 0.08);
+  --shadow-lg: 0 12px 28px rgba(31, 26, 23, 0.12);
+  --shadow-2xl: 0 24px 48px rgba(31, 26, 23, 0.18);
+  --shadow-header: 0 1px 8px rgba(31, 26, 23, 0.05);
+
+  /* ── Typography: three families, eleven editorial roles ───────────────
+   * Playfair Display carries the headings, Plus Jakarta Sans the prose and
+   * interface, Inter the labels and figures. The role tokens exist so a
+   * ported screen keeps its hierarchy: `text-label-caps` is 11px/700/0.08em,
+   * and a generic `text-xs` is not the same design.
+   */
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
+
+  --font-display-hero: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-display-hero-mobile: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-headline-lg: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-headline-lg-mobile: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-headline-md: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-headline-sm: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-title-editorial: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-body-lg: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body-md: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body-sm: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-label-caps: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label-table: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-data-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-hero: 56px;
+  --text-display-hero--line-height: 64px;
+  --text-display-hero--letter-spacing: -0.02em;
+  --text-display-hero--font-weight: 700;
+
+  --text-display-hero-mobile: 36px;
+  --text-display-hero-mobile--line-height: 44px;
+  --text-display-hero-mobile--letter-spacing: -0.01em;
+  --text-display-hero-mobile--font-weight: 700;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-editorial: 18px;
+  --text-title-editorial--line-height: 26px;
+  --text-title-editorial--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-caps: 11px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--letter-spacing: 0.08em;
+  --text-label-caps--font-weight: 700;
+
+  --text-label-table: 12px;
+  --text-label-table--line-height: 16px;
+  --text-label-table--letter-spacing: 0.02em;
+  --text-label-table--font-weight: 600;
+
+  --text-data-mono: 13px;
+  --text-data-mono--line-height: 18px;
+  --text-data-mono--font-weight: 500;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: #f8fafc;
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(152, 100%, 94%, 1) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, hsla(349, 100%, 96%, 1) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(152, 100%, 94%, 1) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, hsla(349, 100%, 96%, 1) 0px, transparent 50%);
-    background-attachment: fixed;
+    /* Flat editorial canvas — the glassmorphic radial gradient and the blur
+     * it needed are gone; Stitch composes on opaque warm white. */
+    background-color: var(--color-canvas);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    backdrop-filter: blur(8px);
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    color: var(--color-green-900);
+    color: var(--color-primary);
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
+  /* Green rather than the old red: it is the institutional focus colour, and
+   * at 2px offset it clears 3:1 against both the canvas and white cards. */
   :focus-visible {
-    outline: 2px solid var(--color-red-700);
+    outline: 2px solid var(--color-forest);
     outline-offset: 2px;
   }
-  
-  /* Global smooth transitions for interactives */
-  a, button {
+
+  a,
+  button {
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
+/* Stitch frames every screen the same way: a 1200px column with a 24px gutter
+ * (16px on phones). `container-page` is the site's name for that frame. */
 @utility container-page {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: var(--spacing-gutter-mobile);
 
   @media (min-width: 768px) {
-    padding-inline: 2.5rem;
+    padding-inline: var(--spacing-gutter);
   }
-}
-
-@utility glass {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 8px 32px 0 rgba(4, 120, 87, 0.05);
 }
