@@ -31,6 +31,8 @@ export const NOTICE_SCHEMA = z
     bodyEn: z.string().trim().min(1, "The notice needs some text").max(20000),
     /** Empty is allowed: the web address is then derived from the title. */
     slug: text(SLUG_MAX_LENGTH).toLowerCase(),
+    /** The branch's own dispatch reference — optional, never invented. */
+    referenceNumber: text(60).default(""),
     eventDate: z
       .string()
       .trim()

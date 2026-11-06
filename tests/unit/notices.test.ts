@@ -16,6 +16,7 @@ const base = {
   bodyBn: "",
   titleCdp: "",
   bodyCdp: "",
+  referenceNumber: "",
 };
 
 function input(overrides: Partial<typeof base> = {}): NoticeInput {
@@ -84,6 +85,23 @@ describe("NOTICE_SCHEMA", () => {
       expect(parsed.error.issues[0]?.path).toEqual(["eventDate"]);
     }
   });
+
+  it("accepts a dispatch reference number", () => {
+    const parsed = NOTICE_SCHEMA.safeParse({ ...input(), referenceNumber: "YCA-DISP-001" });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.referenceNumber).toBe("YCA-DISP-001");
+    }
+  });
+
+  it("defaults referenceNumber to empty string when absent", () => {
+    const { referenceNumber, ...rest } = input();
+    const parsed = NOTICE_SCHEMA.safeParse(rest);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.referenceNumber).toBe("");
+    }
+  });
 });
 
 describe("buildNoticeDoc", () => {
@@ -98,6 +116,16 @@ describe("buildNoticeDoc", () => {
     expect("titleBn" in created).toBe(false);
     expect("bodyBn" in created).toBe(false);
     expect("venue" in created).toBe(false);
+  });
+
+  it("keeps a dispatch reference number when supplied", () => {
+    const created = buildNoticeDoc(input({ referenceNumber: "YCA-DISP-001" }), null);
+    expect(created.referenceNumber).toBe("YCA-DISP-001");
+  });
+
+  it("drops a blank dispatch reference number", () => {
+    const created = buildNoticeDoc(input({ referenceNumber: "" }), null);
+    expect("referenceNumber" in created).toBe(false);
   });
 
   it("stamps the date on first publication and keeps it afterwards", () => {
@@ -162,5 +190,15 @@ describe("toPublicNotice", () => {
       doc({ attachments: [{ name: "Agenda", url: "https://files.example/agenda.pdf", mimeType: "application/pdf", size: 20480 }] }),
     );
     expect(notice.attachments).toEqual([{ name: "Agenda", url: "https://files.example/agenda.pdf" }]);
+  });
+
+  it("omits referenceNumber when none was entered", () => {
+    const notice = toPublicNotice(doc());
+    expect("referenceNumber" in notice).toBe(false);
+  });
+
+  it("carries a dispatch reference number when one exists", () => {
+    const notice = toPublicNotice(doc({ referenceNumber: "YCA-DISP-001" }));
+    expect(notice.referenceNumber).toBe("YCA-DISP-001");
   });
 });

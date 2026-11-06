@@ -62,6 +62,7 @@ export function buildNoticeDoc(
     bodyBn: only(input.bodyBn),
     titleCdp: only(input.titleCdp),
     bodyCdp: only(input.bodyCdp),
+    referenceNumber: only(input.referenceNumber),
     publishedAt:
       input.status === "published" ? (existing?.publishedAt ?? now) : (existing?.publishedAt ?? null),
     eventDate: only(input.eventDate),
@@ -229,6 +230,7 @@ export function toFormValues(doc: NoticeDoc): NoticeInput {
     bodyBn: doc.bodyBn ?? "",
     titleCdp: doc.titleCdp ?? "",
     bodyCdp: doc.bodyCdp ?? "",
+    referenceNumber: doc.referenceNumber ?? "",
   };
 }
 
@@ -265,6 +267,7 @@ export function toPublicNotice(doc: NoticeDoc): PublicNotice {
     kind: doc.kind,
     title: doc.titleEn,
     publishedOn: doc.publishedAt ? istCalendarDate(doc.publishedAt) : "",
+    ...(doc.referenceNumber ? { referenceNumber: doc.referenceNumber } : {}),
     ...(doc.eventDate ? { eventDate: doc.eventDate } : {}),
     venue: doc.venue ?? null,
     excerpt: excerptOf(doc.bodyEn),

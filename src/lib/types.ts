@@ -155,6 +155,11 @@ export type NoticeDoc = {
   titleEn: string;
   bodyEn: string;
   /**
+   * The branch's own dispatch reference for this notice — shown on the gazette
+   * detail page only when one has been entered, never invented.
+   */
+  referenceNumber?: string;
+  /**
    * Bengali and Chakma (Chakma script) versions are optional. The public
    * language toggle only offers the languages that actually have text, so a
    * notice never presents an empty panel.

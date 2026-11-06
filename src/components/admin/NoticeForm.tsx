@@ -40,6 +40,7 @@ const EMPTY: Values = {
   titleEn: "",
   bodyEn: "",
   slug: "",
+  referenceNumber: "",
   eventDate: "",
   venue: "",
   titleBn: "",
@@ -204,6 +205,7 @@ export function NoticeForm({
           {errorFor("kind")}
         </label>
         {text("slug", "Web address", "/notices/… — letters, numbers and hyphens")}
+        {text("referenceNumber", "Dispatch reference", "The branch's own reference number, if any")}
         {text("eventDate", "Date of the event", "Leave empty if there is none, e.g. 2026-10-02")}
         {text("venue", "Venue")}
       </div>

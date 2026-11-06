@@ -73,6 +73,8 @@ export type PublicNotice = {
   title: string;
   /** `YYYY-MM-DD` in the branch's own time zone; empty while a draft. */
   publishedOn: string;
+  /** The branch's own dispatch reference, shown only when one exists. */
+  referenceNumber?: string;
   eventDate?: string;
   venue: string | null;
   excerpt: string;

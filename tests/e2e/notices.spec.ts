@@ -272,3 +272,115 @@ test("a super-admin reaches the notice list without holding the editor role", as
   await expect(page.getByRole("heading", { name: /notices and press releases/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /write a notice/i })).toBeVisible();
 });
+
+test("a published notice shows its detail page with classification, date and text", async ({
+  page,
+}) => {
+  const detailTitle = `Gazette detail notice ${RUN}`;
+  const detailSlug = `gazette-detail-notice-${RUN}`;
+
+  await signIn(page, EDITOR);
+  const created = await page.request.post("/api/notices", {
+    data: {
+      kind: "notice",
+      status: "published",
+      titleEn: detailTitle,
+      bodyEn: "The branch office gives notice that the monsoon meeting stands called for the date printed below. All members are asked to attend.",
+      slug: detailSlug,
+      eventDate: "2026-10-02",
+      venue: "Branch office, Sumsilui",
+      referenceNumber: "YCA-DISP-001",
+      titleBn: "",
+      bodyBn: "",
+      titleCdp: "",
+      bodyCdp: "",
+    },
+  });
+  expect(created.status()).toBe(200);
+
+  try {
+    await page.goto(`/notices/${detailSlug}`);
+
+    // Gazette header: classification badge, dispatch reference, issued date
+    await expect(page.getByText("Notice")).toBeVisible();
+    await expect(page.getByText("Dispatch YCA-DISP-001")).toBeVisible();
+    await expect(page.getByText("Issued")).toBeVisible();
+
+    // Page title
+    await expect(page.getByRole("heading", { name: detailTitle })).toBeVisible();
+
+    // Event metadata
+    await expect(page.getByText("Date of the event")).toBeVisible();
+    await expect(page.getByText("2 October 2026")).toBeVisible();
+    await expect(page.getByText("Venue")).toBeVisible();
+    await expect(page.getByText("Branch office, Sumsilui")).toBeVisible();
+
+    // Gazette tabs
+    await expect(page.getByRole("button", { name: "Transcript" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Certified Document Reader" })).toBeVisible();
+
+    // Notice body
+    await expect(
+      page.getByText(
+        "The branch office gives notice that the monsoon meeting stands called for the date printed below.",
+      ),
+    ).toBeVisible();
+
+    // Citation section
+    await expect(page.getByText("Cite this notice")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Copy URL/i })).toBeVisible();
+
+    // Attachments absent state
+    await expect(
+      page.getByText(/Anything attached to this notice/),
+    ).toBeVisible();
+
+    // Print action
+    await expect(page.getByText("Print Dispatch")).toBeVisible();
+  } finally {
+    const id = (await created.json()).data?.notice?.id as string;
+    await page.request.delete(`/api/notices/${id}`);
+  }
+});
+
+test("a notice without a dispatch reference shows no dispatch line", async ({
+  page,
+}) => {
+  const detailTitle = `No reference notice ${RUN}`;
+  const detailSlug = `no-reference-notice-${RUN}`;
+
+  await signIn(page, EDITOR);
+  const created = await page.request.post("/api/notices", {
+    data: {
+      kind: "announcement",
+      status: "published",
+      titleEn: detailTitle,
+      bodyEn: "A plain announcement with no dispatch number and no attachments.",
+      slug: detailSlug,
+      eventDate: "",
+      venue: "",
+      referenceNumber: "",
+      titleBn: "",
+      bodyBn: "",
+      titleCdp: "",
+      bodyCdp: "",
+    },
+  });
+  expect(created.status()).toBe(200);
+
+  try {
+    await page.goto(`/notices/${detailSlug}`);
+
+    await expect(page.getByText("Announcement")).toBeVisible();
+    await expect(page.getByText("Dispatch")).not.toBeVisible();
+    await expect(page.getByRole("heading", { name: detailTitle })).toBeVisible();
+  } finally {
+    const id = (await created.json()).data?.notice?.id as string;
+    await page.request.delete(`/api/notices/${id}`);
+  }
+});
+
+test("a notice that does not exist returns 404", async ({ page }) => {
+  await page.goto(`/notices/this-slug-does-not-exist-${RUN}`);
+  await expect(page.getByRole("heading", { name: /notice not found/i })).toBeVisible();
+});
