@@ -33,8 +33,8 @@ export default async function DonatePage() {
         description="The branch is carried by what members and well-wishers give. This page gives the details needed to pay in a contribution — it does not take payment itself."
       />
 
-      <div className="rounded-[12px] border border-red-700/30 bg-red-100 p-5 text-sm leading-6 text-ink">
-        <p className="font-semibold text-red-700">No payment is collected on this website.</p>
+      <div className="rounded-[12px] border border-brand-red/30 bg-red-tint p-5 text-sm leading-6 text-on-error-container">
+        <p className="font-semibold text-on-error">No payment is collected on this website.</p>
         <p className="mt-1">
           There is no card payment, no UPI checkout, and no link that takes money from a visitor. Money
           reaches the association only through the account details below, or by handing a contribution
@@ -61,9 +61,9 @@ export default async function DonatePage() {
               ] as const).map((row) => (
                 <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="text-ink-muted">{row.label}</dt>
-                  <dd className="text-right font-medium">
+                  <dd className="text-right font-medium text-on-surface">
                     {row.value ?? (
-                      <span className="rounded-[4px] bg-paper-alt px-2 py-0.5 text-xs font-normal text-ink-muted">
+                      <span className="rounded-[4px] bg-surface-container-lowest px-2 py-0.5 text-xs font-normal text-ink-muted">
                         to be published by the Treasurer
                       </span>
                     )}
@@ -140,7 +140,7 @@ export default async function DonatePage() {
                     </th>
                     <td className="py-2.5 pr-4">{item.purpose}</td>
                     <td className="py-2.5 pr-4 tabular-nums">{shortDate(item.date)}</td>
-                    <td className="py-2.5 text-right tabular-nums text-green-900">
+                    <td className="py-2.5 text-right tabular-nums text-on-primary">
                       {formatPaise(item.amountPaise)}
                     </td>
                   </tr>
@@ -162,7 +162,7 @@ export default async function DonatePage() {
           A contribution need not be money. The branch can use help running a student class, a pair of
           hands at a camp, or a vehicle for a day. Write to the Secretary at{" "}
           {contact.email ? (
-            <a href={`mailto:${contact.email}`} className="text-green-700 underline underline-offset-2">
+            <a href={`mailto:${contact.email}`} className="text-forest underline decoration-2 underline-offset-4">
               {contact.email}
             </a>
           ) : (
