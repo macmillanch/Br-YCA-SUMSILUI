@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DonationFields } from "@/components/admin/DonationFields";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import { Badge } from "@/components/ui/Badge";
 import {
   BLANK_DONATION,
@@ -69,6 +70,7 @@ export function DonationsTable({ donations }: { donations: readonly AdminDonatio
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors({
           ...body?.error?.fieldErrors,

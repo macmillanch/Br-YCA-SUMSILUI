@@ -61,6 +61,8 @@ export function buildMemberDoc(input: MemberInput, existing?: MemberDoc): Member
     position: blankToUndefined(input.position),
     fatherName: blankToUndefined(input.fatherName),
     term: blankToUndefined(input.term),
+    qualification: blankToUndefined(input.qualification),
+    dateOfBirth: blankToUndefined(input.dateOfBirth),
     photoUrl: blankToUndefined(input.photoUrl),
     phone: blankToUndefined(input.phone),
     email: blankToUndefined(input.email),
@@ -175,6 +177,8 @@ export function toFormValues(doc: MemberDoc): MemberInput {
     position: doc.position ?? "",
     fatherName: doc.fatherName ?? "",
     term: doc.term ?? "",
+    qualification: doc.qualification ?? "",
+    dateOfBirth: doc.dateOfBirth ?? "",
     order: doc.order,
     current: doc.current,
     showContactPublicly: doc.showContactPublicly,
@@ -193,9 +197,12 @@ export function toFormValues(doc: MemberDoc): MemberInput {
 export function toPublicMember(doc: MemberDoc): PublicMember {
   const shared = doc.showContactPublicly;
   return {
+    id: doc._id.toHexString(),
     name: doc.name,
     position: doc.position ?? null,
     term: doc.term ?? null,
+    qualification: doc.qualification ?? null,
+    dateOfBirth: doc.dateOfBirth ?? null,
     photoUrl: doc.photoUrl ?? null,
     phone: shared ? (doc.phone ?? null) : null,
     email: shared ? (doc.email ?? null) : null,

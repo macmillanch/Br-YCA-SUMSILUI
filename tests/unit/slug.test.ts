@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SLUG_MAX_LENGTH, isSlug, slugFromTitle } from "@/lib/slug";
+import { SLUG_MAX_LENGTH, isSlug, slugFromTitle, slugTypedByHand } from "@/lib/slug";
 
 describe("slugFromTitle", () => {
   it("turns an English heading into a web address", () => {
@@ -46,3 +46,28 @@ describe("isSlug", () => {
     expect(isSlug("")).toBe(false);
   });
 });
+
+/**
+ * The form decides on every keystroke whether the address is still following the
+ * title or has been taken over by hand — so the answer is read out of the two
+ * boxes as they stand, which also means an address that came back from the tab
+ * keeps the ownership it was given there.
+ */
+describe("slugTypedByHand", () => {
+  it("keeps following the title while the address is still empty", () => {
+    expect(slugTypedByHand("", "Annual General Meeting")).toBe(false);
+  });
+
+  it("keeps following the title while the address is what the title gives", () => {
+    expect(slugTypedByHand("annual-general-meeting", "Annual General Meeting")).toBe(false);
+  });
+
+  it("stops following the title once the address says something else", () => {
+    expect(slugTypedByHand("agm-2026", "Annual General Meeting")).toBe(true);
+  });
+
+  it("is owned by the editor even when the title has not been written yet", () => {
+    expect(slugTypedByHand("diya-festival", "")).toBe(true);
+  });
+});
+

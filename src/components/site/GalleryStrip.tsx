@@ -18,11 +18,11 @@ export function GalleryStrip({
 
   if (photos.length === 0) {
     return (
-      <div className="rounded-[12px] border border-dashed border-line bg-paper-alt p-6 text-sm text-ink-muted">
+      <p className="rounded-2xl border border-dashed border-slate-300 bg-white/50 p-8 text-center text-sm text-slate-500 backdrop-blur-sm">
         Photographs from branch events will appear here once they are uploaded in Admin &rarr;
         Gallery. Every photo is published with a written description so that it reads properly for
         people using a screen reader.
-      </div>
+      </p>
     );
   }
 
@@ -39,7 +39,7 @@ export function GalleryStrip({
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
-            <p className="border-t border-line px-2 py-1 text-xs text-ink-muted">{photo.caption}</p>
+            <p className="border-t border-line bg-paper px-2 py-1.5 text-xs font-medium text-green-900">{photo.caption}</p>
           </li>
         ))}
       </ul>

@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import type { GalleryItemInput } from "@/lib/validation/gallery";
 
 /**
@@ -13,6 +16,10 @@ import type { GalleryItemInput } from "@/lib/validation/gallery";
  * address can be typed when the store is not connected yet. The words are
  * required either way, because a photograph on a public page without a
  * description is a photograph nobody can read.
+ *
+ * The album name is the one field kept after a picture is added, since an album
+ * is filled a dozen pictures at a sitting — and it is what survives the tab
+ * closing before the next one is written.
  */
 
 const FIELD_CLASS =
@@ -36,7 +43,7 @@ type ApiBody = {
 
 export function GalleryUploader({ albumNames }: { albumNames: readonly string[] }) {
   const router = useRouter();
-  const [values, setValues] = useState<Values>(EMPTY);
+  const [values, setValues] = useDraftedValues<Values>(draftKey("picture", null), EMPTY);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -59,6 +66,7 @@ export function GalleryUploader({ albumNames }: { albumNames: readonly string[] 
         form.set("file", file);
         const upload = await fetch("/api/upload", { method: "POST", body: form });
         const uploadBody = (await upload.json().catch(() => null)) as ApiBody | null;
+        if (sessionEnded(upload)) return;
         if (!upload.ok) {
           // The words typed for this picture stay on the screen: a store that is
           // not configured is no reason to lose what the office-bearer wrote.
@@ -74,6 +82,7 @@ export function GalleryUploader({ albumNames }: { albumNames: readonly string[] 
         body: JSON.stringify({ ...values, imageUrl }),
       });
       const body = (await response.json().catch(() => null)) as ApiBody | null;
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(
           body?.error?.fieldErrors ?? { form: body?.error?.message ?? "The picture could not be saved." },

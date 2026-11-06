@@ -31,3 +31,16 @@ export function slugFromTitle(title: string): string {
     .slice(0, SLUG_MAX_LENGTH)
     .replace(/^-+|-+$/g, "");
 }
+
+/**
+ * Whether the address has been taken over by the editor: one still empty, or
+ * still what the title produces, follows the title as it is typed; anything else
+ * is their own, and a later change of title must not write over it.
+ *
+ * This is read from the two boxes as they stand rather than remembered from when
+ * the screen first loaded, which is what lets an address come back out of the
+ * tab holding the same ownership it had when it was written there.
+ */
+export function slugTypedByHand(slug: string, title: string): boolean {
+  return slug !== "" && slug !== slugFromTitle(title);
+}

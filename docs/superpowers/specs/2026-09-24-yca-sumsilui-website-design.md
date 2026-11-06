@@ -89,21 +89,23 @@ the difference between a 4 MB gallery thumbnail and a 60 KB one.
 
 ## 5. Design system
 
-Colours taken from the YCA emblem and restrained for legibility. Red is an accent, never a large
-fill — a big red panel reads as an error, not as an institution.
+Colours are derived from the YCA emblem and refreshed into an emerald/slate palette for the 2026
+redesign. Red is an accent, never a large fill — a big red panel reads as an error, not as an
+institution. Surfaces are translucent over a fixed four-corner gradient; the shared `glass`
+utility is the panel treatment, so the header and a card are made of the same material.
 
 ```
---color-green-900  #06411F   footer background, deepest text-on-green
---color-green-700  #0B7A3E   primary: nav, buttons, headings, links
---color-green-500  #12A05A   hover/active, success state, positive balance
---color-green-100  #E3F2E8   section tint, table stripe
---color-red-700    #C8102E   donate button, alerts, deficit state, active nav marker
---color-red-100    #FBE6E9   alert background
---color-ink        #14231B   body text
---color-ink-muted  #5A6B60   captions, metadata
---color-paper      #FFFFFF   page background
---color-paper-alt  #F7F9F7   alternating sections
---color-line       #DCE5DE   borders, dividers
+--color-green-900  #013F23                footer background, deepest text-on-green
+--color-green-700  #047857                primary: nav, buttons, headings, links
+--color-green-500  #10B981                hover/active, success state, positive balance
+--color-green-100  #D1FAE5                section tint, table stripe
+--color-red-700    #E11D48                donate button, alerts, deficit state, active nav marker
+--color-red-100    #FFE4E6                alert background
+--color-ink        #0F172A                body text
+--color-ink-muted  #64748B                captions, metadata
+--color-paper      rgba(255,255,255,.75)  page surface
+--color-paper-alt  rgba(248,250,252,.55)  alternating sections
+--color-line       rgba(226,232,240,.8)   borders, dividers
 ```
 
 Typography: **Fraunces** for the association name and page titles — a serif carries the
@@ -111,10 +113,11 @@ institutional weight the circular seal already implies. **Public Sans** for body
 all admin UI. **Noto Sans Bengali** and **Noto Sans Chakma** are loaded only on routes that
 render Bangla or Chakma text, so no visitor downloads a font they will not read.
 
-Layout: 1140 px content max-width, 12-column desktop grid collapsing to a single column at
-768 px; 8 px spacing scale; 4 px radius on controls, 12 px on cards; header shows the circular
-emblem beside a two-line lockup — "Young Chakma Association" / "Sumsilui Branch · Mizoram". The
-emblem's lamp motif appears as a small inline SVG divider on section headings.
+Layout: 1200 px content max-width (`container-page`), 12-column desktop grid collapsing to a
+single column at 768 px; 8 px spacing scale; 4 px radius on controls, 12 px on cards; header
+shows the circular emblem beside a two-line lockup — "Young Chakma Association" / "Sumsilui
+Branch · Mizoram". The emblem's lamp motif appears as a small inline SVG divider on section
+headings.
 
 Accessibility: WCAG 2.1 AA contrast on every text/background pair (the green-700/white and
 red-700/white pairs both pass at body size); visible focus rings; skip-to-content link; gallery
@@ -205,6 +208,23 @@ without a code change.
 ### `loginAttempts`
 `key` (`email|ip`), `count`, `firstAt`, `expiresAt`. Supports the rate limit in §8.
 
+### `registrations`
+One delegated branch or zone for the Annual Meet. `orgType` (`branch` | `zonal`), `orgName`,
+`searchName` (lowercased and whitespace-folded — unique), `delegateName`, `memberCount`,
+`presidentPhone` / `vpPhone` / `gsPhone` (normalized ten-digit, empty when not given), `phones`
+(the non-empty numbers — unique and sparse), `accommodation` (`yes` | `no`), `status`
+(`pending` | `confirmed` | `waitlisted` | `declined`), `createdAt`, `updatedAt`,
+`statusChangedAt`, `statusChangedById`.
+
+The name and the numbers are unique because two records for one delegation, or one number on
+two delegations, is a double booking the office cannot see until the day. The public form is
+rate-limited per IP and carries a honeypot. A phone number is a contact, not a verification —
+nothing proves the person typing it holds the SIM.
+
+### `registrationAttempts`
+`key` (`registration|ip`), `count`, `firstAt`, `expiresAt`. The same shape and TTL as
+`loginAttempts`, kept separate so a busy register never locks anyone out of login.
+
 ## 7. Routes
 
 ### Public
@@ -224,6 +244,8 @@ without a code change.
 | `/finance` | Year selector; summary cards; income-vs-expense chart; category breakdown; recent transactions; link to audit PDF |
 | `/finance/[year]` | Full ledger for one year, filterable by type/category, CSV export |
 | `/donate` | Bank + UPI details from settings; acknowledgement list of public donations; note that receipts are issued by the Treasurer |
+| `/annual-meet-2027` | Invitation, venue, tentative agenda and the delegate-registration call to action |
+| `/annual-meet-2027/register` | Branch/zonal delegate form; one submission per delegation and per office-bearer number |
 | `/contact` | Address, phone, email, office-bearer contacts, map embed |
 
 Public pages are cached with `revalidatePath` on write, so a notice published by an editor appears
@@ -234,8 +256,8 @@ immediately without a rebuild.
 `/admin` dashboard (drafts, recent activity, current-FY figures) · `/admin/members` ·
 `/admin/notices` (new/edit, per-field language tabs) · `/admin/works` and `/admin/works/[id]/updates` ·
 `/admin/gallery` (multi-upload, album assignment) · `/admin/finance` (years, transactions,
-category view, lock action) · `/admin/donations` · `/admin/users` (super-admin) ·
-`/admin/settings` (super-admin).
+category view, lock action) · `/admin/donations` · `/admin/registrations` (Annual Meet register,
+status filter and CSV) · `/admin/users` (super-admin) · `/admin/settings` (super-admin).
 
 `/admin/login` sits outside the sidebar layout. Middleware redirects unauthenticated requests under
 `/admin` to login and redirects an authenticated visitor away from it. Middleware does **not**
@@ -251,8 +273,9 @@ authorise roles — every handler re-checks (§8).
 `GET|POST /api/finance/years`, `GET|POST /api/finance/transactions`,
 `PATCH|DELETE /api/finance/transactions/[id]`, `GET /api/finance/summary?year=`,
 `POST /api/finance/years/[id]/lock`, `POST /api/finance/years/[id]/unlock` ·
-`GET|POST /api/donations` · `GET|POST /api/users`, `PATCH /api/users/[id]` (super-admin) ·
-`GET|PATCH /api/settings` (patch super-admin) · `POST /api/upload`.
+`GET|POST /api/donations` · `PATCH /api/registrations/[id]` (status) and
+`GET /api/registrations/export` (CSV) · `GET|POST /api/users`, `PATCH /api/users/[id]`
+(super-admin) · `GET|PATCH /api/settings` (patch super-admin) · `POST /api/upload`.
 
 All list endpoints accept `page`, `limit`, and resource-specific filters. Write responses return
 the saved document so the client does not refetch.

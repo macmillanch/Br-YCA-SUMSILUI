@@ -4,9 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import { MEMBER_TYPE_LABEL } from "@/lib/labels";
 import type { MemberType } from "@/lib/types";
 import type { MemberInput } from "@/lib/validation/members";
+import { useDraftedValues } from "./useDraftedValues";
 
 const TYPES: readonly MemberType[] = [
   "office_bearer",
@@ -27,6 +30,8 @@ const EMPTY: MemberInput = {
   position: "",
   fatherName: "",
   term: "",
+  qualification: "",
+  dateOfBirth: "",
   order: 0,
   current: true,
   showContactPublicly: false,
@@ -50,7 +55,10 @@ export function MemberForm({
   initial?: MemberInput;
 }) {
   const router = useRouter();
-  const [values, setValues] = useState<MemberInput>(initial);
+  const [values, setValues, discardDraft] = useDraftedValues<MemberInput>(
+    draftKey("member", memberId ?? null),
+    initial,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -75,6 +83,7 @@ export function MemberForm({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(
           body?.error?.fieldErrors ?? {
@@ -84,12 +93,19 @@ export function MemberForm({
         return;
       }
 
+      discardDraft();
       setSaved(true);
       const id = body?.data?.member?.id;
       // A new entry has no address of its own until the save lands, and the
-      // editor then needs that address to change it again later.
-      if (!memberId && id) router.replace(`/admin/members/${id}`);
-      router.refresh();
+      // editor then needs that address to change it again later. A refresh sent
+      // alongside the move would re-render the form's old route and can swallow
+      // the move, so the new record navigates and the existing one refreshes
+      // where it stands.
+      if (!memberId && id) {
+        router.replace(`/admin/members/${id}`);
+      } else {
+        router.refresh();
+      }
     } catch {
       setErrors({ form: "Network problem. Nothing was saved — please try again." });
     } finally {
@@ -162,6 +178,8 @@ export function MemberForm({
           "The order's F./NAMES column. Held in the branch record; never shown on the public page.",
         )}
         {text("term", "Term of office", "Two years, like 2026-2028")}
+        {text("qualification", "Qualification", "M.A., B.A. B.Ed, Cl - X… blank when not recorded")}
+        {text("dateOfBirth", "Date of Birth", "As written in the approval order, blank when not recorded")}
         <label className="block text-sm">
           <span className="mb-1 block font-medium text-ink">Order in the list</span>
           <input

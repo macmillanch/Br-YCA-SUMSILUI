@@ -1,15 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 
-export function LoginForm() {
+export function LoginForm({ next = "/admin" }: { next?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => setHydrated(true), []);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -29,7 +32,7 @@ export function LoginForm() {
         setError(body?.error?.message ?? "Could not sign in. Please try again.");
         return;
       }
-      router.push("/admin");
+      router.push(next);
       router.refresh();
     } catch {
       setError("Network problem. Please try again.");
@@ -54,6 +57,7 @@ export function LoginForm() {
       onSubmit={onSubmit}
       className="w-full space-y-4"
       noValidate
+      data-hydrated={hydrated}
     >
       {error ? (
         <p

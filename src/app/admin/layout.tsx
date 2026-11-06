@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
-import Link from "next/link";
 import { SESSION_COOKIE, resolveSession } from "@/lib/auth/session";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { SignInAgainLink } from "@/components/admin/SignInAgainLink";
 import { ROLE_LABEL } from "@/lib/types";
 import { SignOutButton } from "./SignOutButton";
 
@@ -19,11 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return (
       <div className="container-page flex min-h-[60vh] items-center justify-center">
         <p className="text-ink-muted">
-          Your session has ended.{" "}
-          <Link href="/login" className="text-green-700 underline">
-            Sign in again
-          </Link>
-          .
+          Your session has ended. <SignInAgainLink />.
         </p>
       </div>
     );

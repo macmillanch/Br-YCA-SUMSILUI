@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { VoucherFields } from "@/components/admin/VoucherFields";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import { formatPaise } from "@/lib/money";
 import type { AdminTransaction } from "@/lib/finance";
 import {
@@ -24,6 +27,9 @@ import {
  * single meeting's bills enters several lines the same way, and clearing them
  * each time would mean typing the same facts again — the one thing that produces
  * a voucher filed under the wrong head.
+ *
+ * A half-typed voucher is held in the tab too, since the session can end with a
+ * bill open on the desk and a figure part-written.
  */
 export function TransactionForm({
   works,
@@ -35,7 +41,10 @@ export function TransactionForm({
   lockMessage: string | null;
 }) {
   const router = useRouter();
-  const [values, setValues] = useState<VoucherValues>(BLANK_VOUCHER);
+  const [values, setValues] = useDraftedValues<VoucherValues>(
+    draftKey("voucher", yearWindow.startDate),
+    BLANK_VOUCHER,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [entered, setEntered] = useState<string | null>(null);
@@ -70,6 +79,7 @@ export function TransactionForm({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors({
           ...body?.error?.fieldErrors,

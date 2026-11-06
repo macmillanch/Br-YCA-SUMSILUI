@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { clearEveryDraft } from "@/lib/drafts";
 
 export function SignOutButton() {
   const router = useRouter();
@@ -11,6 +12,10 @@ export function SignOutButton() {
     setBusy(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
+      // An explicit sign-out is the office-bearer saying they are done, so a
+      // half-typed record is dropped with the session rather than left in a tab
+      // that the next person at this keyboard may reopen.
+      clearEveryDraft();
     } finally {
       setBusy(false);
     }

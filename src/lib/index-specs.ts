@@ -13,6 +13,8 @@ export const COLLECTIONS = {
   galleryItems: "galleryItems",
   settings: "settings",
   loginAttempts: "loginAttempts",
+  registrationAttempts: "registrationAttempts",
+  registrations: "registrations",
 } as const;
 
 export type CollectionName = keyof typeof COLLECTIONS;
@@ -22,6 +24,11 @@ export type IndexSpec = {
   unique?: boolean;
   /** With 0, MongoDB deletes each row once the indexed date has passed. */
   expireAfterSeconds?: number;
+  /**
+   * A unique index over a field that older rows may not have. Without it, every
+   * document missing the field would collide on the same null.
+   */
+  sparse?: boolean;
 };
 
 /**
@@ -62,5 +69,18 @@ export const INDEX_SPECS: Record<CollectionName, IndexSpec[]> = {
   loginAttempts: [
     { key: { key: 1 }, unique: true },
     { key: { expiresAt: 1 }, expireAfterSeconds: 0 },
+  ],
+  registrationAttempts: [
+    { key: { key: 1 }, unique: true },
+    { key: { expiresAt: 1 }, expireAfterSeconds: 0 },
+  ],
+  registrations: [
+    // One delegation registers once, and one mobile number belongs to one
+    // delegation. Both are enforced by the index rather than a read-then-write,
+    // so two submissions arriving together cannot both pass a duplicate check.
+    { key: { searchName: 1 }, unique: true },
+    { key: { phones: 1 }, unique: true, sparse: true },
+    { key: { status: 1, createdAt: -1 } },
+    { key: { createdAt: -1 } },
   ],
 };

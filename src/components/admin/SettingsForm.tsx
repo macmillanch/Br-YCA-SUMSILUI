@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import type { SettingsValues } from "@/lib/settings";
 
 /**
@@ -74,7 +77,10 @@ const FIELD_CLASS =
   "w-full rounded-[4px] border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-green-700";
 
 export function SettingsForm({ initial }: { initial: SettingsValues }) {
-  const [values, setValues] = useState(initial);
+  const [values, setValues, discardDraft] = useDraftedValues<SettingsValues>(
+    draftKey("settings", null),
+    initial,
+  );
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -96,6 +102,10 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
       const body = (await response.json().catch(() => null)) as {
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
+      if (sessionEnded(response)) {
+        setStatus("idle");
+        return;
+      }
       if (!response.ok) {
         setStatus("idle");
         setErrors(
@@ -103,6 +113,7 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
         );
         return;
       }
+      discardDraft();
       setStatus("saved");
     } catch {
       setStatus("idle");

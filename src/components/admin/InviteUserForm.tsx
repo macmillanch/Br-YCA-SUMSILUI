@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import type { Role } from "@/lib/types";
 
 const ROLE_OPTIONS: { value: Role; label: string }[] = [
@@ -40,6 +41,8 @@ export function InviteUserForm() {
         data?: { user?: { email?: string }; temporaryPassword?: string };
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
+
+      if (sessionEnded(response)) return;
 
       if (!response.ok) {
         setErrors(

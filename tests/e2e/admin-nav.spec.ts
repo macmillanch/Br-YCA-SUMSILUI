@@ -90,6 +90,7 @@ test("an editor is offered the content screens, and not the accounts or settings
     "Members",
     "Works & progress",
     "Gallery",
+    "Registrations",
   ]);
 });
 
@@ -108,6 +109,7 @@ test("a treasurer is offered the accounts and the contributions as well", async 
     "Gallery",
     "Finance",
     "Donations",
+    "Registrations",
   ]);
 });
 

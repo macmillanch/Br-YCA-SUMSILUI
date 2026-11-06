@@ -8,6 +8,8 @@
  * standing sentence rather than a gap.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { getSettings, type SettingsValues } from "@/lib/settings";
 import { categoryLabel } from "@/lib/finance-categories";
 import {
@@ -393,9 +395,15 @@ export async function getNoticeBySlug(slug: string): Promise<NoticeDetail> {
  * hide it.
  */
 export type PublicMember = {
+  // Identity is the database `_id`, not the name: two people can share a name
+  // (the current order has two "Priyo Ranjan Chakma"), so a name cannot key a
+  // card. The JSON fallback has no `_id`, so it synthesises one per row.
+  id: string;
   name: string;
   position: string | null;
   term: string | null;
+  qualification: string | null;
+  dateOfBirth: string | null;
   photoUrl: string | null;
   phone: string | null;
   email: string | null;
@@ -437,6 +445,10 @@ export async function getCommittee(): Promise<CommitteePage> {
   try {
     docs = await listMembers();
   } catch (error) {
+    // Fall back to the approval-order JSON when the database cannot be reached,
+    // so the page still shows the committee instead of a gap.
+    const fallback = await readCommitteeFallback();
+    if (fallback) return fallback;
     console.error("the committee list is unavailable", error);
     return { state: "unavailable" };
   }
@@ -456,6 +468,58 @@ export async function getCommittee(): Promise<CommitteePage> {
   if (sections.length === 0 && past.length === 0) return { state: "empty" };
   return { state: "ready", sections, past };
 }
+
+/**
+ * Reads `data/committee-2026-2028.json` and shapes it into a `CommitteePage`.
+ * Phone numbers are never published: they are read from the file but dropped
+ * before the payload reaches the browser.
+ */
+async function readCommitteeFallback(): Promise<CommitteePage | null> {
+  let raw: { term: string; members: CommitteeRow[] };
+  try {
+    const filePath = join(process.cwd(), "data", "committee-2026-2028.json");
+    raw = JSON.parse(readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+
+  const term = raw.term;
+  const toPublic = (row: CommitteeRow): PublicMember => ({
+    id: `${row.memberType}:${row.order}`,
+    name: row.name,
+    position: row.position || null,
+    term,
+    qualification: row.qualification || null,
+    dateOfBirth: row.dateOfBirth || null,
+    photoUrl: null,
+    phone: null,
+    email: null,
+  });
+
+  const sections = COMMITTEE_GROUPS.map((group) => ({
+    ...group,
+    members: raw.members
+      .filter((row) => row.memberType === group.type)
+      .sort((a, b) => a.order - b.order)
+      .map(toPublic),
+  })).filter((section) => section.members.length > 0);
+
+  if (sections.length === 0) return null;
+  return { state: "ready", sections, past: [] };
+}
+
+/**
+ * One row from the approval-order JSON. `phone` is read but never published.
+ */
+type CommitteeRow = {
+  name: string;
+  memberType: MemberType;
+  position: string;
+  qualification: string;
+  dateOfBirth: string;
+  phone: string;
+  order: number;
+};
 
 /**
  * One page of the public register, and any name search the reader asked for.

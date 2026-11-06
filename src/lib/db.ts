@@ -91,6 +91,7 @@ export async function ensureIndexes(): Promise<string[]> {
     for (const spec of specs) {
       const options: Document = {};
       if (spec.unique) options.unique = true;
+      if (spec.sparse) options.sparse = true;
       if (spec.expireAfterSeconds !== undefined) {
         options.expireAfterSeconds = spec.expireAfterSeconds;
       }

@@ -4,10 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import { KIND_LABEL } from "@/lib/labels";
-import { slugFromTitle } from "@/lib/slug";
+import { slugFromTitle, slugTypedByHand } from "@/lib/slug";
 import type { NoticeKind } from "@/lib/types";
 import type { NoticeInput } from "@/lib/validation/notices";
+import { useDraftedValues } from "./useDraftedValues";
 
 type Values = Omit<NoticeInput, "status">;
 type Key = keyof Values;
@@ -61,12 +64,18 @@ export function NoticeForm({
   publishedOn?: string | null;
 }) {
   const router = useRouter();
-  const [values, setValues] = useState<Values>(initial);
-  const [slugOwned, setSlugOwned] = useState(initial.slug !== "" && initial.slug !== slugFromTitle(initial.titleEn));
+  const [values, setValues, discardDraft] = useDraftedValues<Values>(
+    draftKey("notice", noticeId ?? null),
+    initial,
+  );
   const [tab, setTab] = useState<TabId>("en");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
+
+  // Read from the two boxes as they stand, so an address that comes back out of
+  // the tab is still the one the editor took over.
+  const slugOwned = slugTypedByHand(values.slug, values.titleEn);
 
   function set<K extends Key>(key: K, value: Values[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -99,6 +108,7 @@ export function NoticeForm({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(body?.error?.fieldErrors ?? {
           form: body?.error?.message ?? "The notice could not be saved.",
@@ -106,12 +116,19 @@ export function NoticeForm({
         return;
       }
 
+      discardDraft();
       setSavedAt(body?.data?.notice?.updatedOn ?? "just now");
       // A new notice has no address of its own yet; land the editor on its edit
       // screen so publishing or further languages are one click away.
       const id = body?.data?.notice?.id;
-      if (!noticeId && id) router.replace(`/admin/notices/${id}`);
-      router.refresh();
+      // A refresh sent alongside the move would re-render the form's old route
+      // and can swallow the move, so the new record navigates and the existing
+      // one refreshes where it stands.
+      if (!noticeId && id) {
+        router.replace(`/admin/notices/${id}`);
+      } else {
+        router.refresh();
+      }
     } catch {
       setErrors({ form: "Network problem. Nothing was saved — please try again." });
     } finally {

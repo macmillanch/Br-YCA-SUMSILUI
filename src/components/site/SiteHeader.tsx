@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site/SiteNav";
-import { DONATE_NAV, PUBLIC_NAV } from "@/lib/nav";
+import { PUBLIC_NAV } from "@/lib/nav";
 
 export function SiteHeader() {
   return (
@@ -16,16 +16,21 @@ export function SiteHeader() {
             priority
             className="h-[52px] w-[52px] shrink-0 rounded-full border border-line object-cover"
           />
-          <span className="hidden leading-tight sm:block">
-            <span className="block font-display text-[17px] font-semibold text-green-900">
-              Young Chakma Association
+          <div className="hidden items-center gap-3 sm:flex ml-2">
+            <div className="flex flex-col justify-center leading-none">
+              <span className="text-[22px] font-black uppercase tracking-[0.1em] text-green-900 mb-[2px]">
+                Sumsilui
+              </span>
+              <div className="flex w-full justify-between text-[11.5px] font-bold text-ink-muted pl-[2px]">
+                <span>B</span><span>R</span><span>A</span><span>N</span><span>C</span><span>H</span>
+              </div>
+            </div>
+            <span className="font-display text-[42px] font-black leading-[0.75] text-green-700">
+              YCA
             </span>
-            <span className="block text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              Sumsilui Branch &middot; Mizoram
-            </span>
-          </span>
+          </div>
         </Link>
-        <SiteNav links={PUBLIC_NAV} donate={DONATE_NAV} />
+        <SiteNav links={PUBLIC_NAV} />
       </div>
     </header>
   );

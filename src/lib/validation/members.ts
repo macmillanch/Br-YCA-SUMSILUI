@@ -27,6 +27,10 @@ export const MEMBER_SCHEMA = z.object({
     z.literal(""),
     z.string().trim().regex(/^\d{4}-\d{4}$/, "Use two years, like 2026-2028"),
   ]),
+  /** Highest qualification passed — free text, blank when not recorded. */
+  qualification: text(60),
+  /** Date of birth as written in the order — free text, blank when not recorded. */
+  dateOfBirth: text(30),
   order: z.coerce.number().int("Use a whole number").min(0).max(9999),
   current: z.boolean(),
   showContactPublicly: z.boolean(),

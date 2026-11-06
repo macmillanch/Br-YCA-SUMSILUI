@@ -30,7 +30,14 @@ test("a correct password reaches the dashboard and a wrong one does not", async 
 
 test("an unauthenticated visitor is pushed to the login page", async ({ page }) => {
   await page.goto("/admin/settings");
-  await expect(page).toHaveURL(/\/login$/);
+  // The address asked for travels along, so one sign-in lands the office-bearer
+  // back at the screen they were sent out of.
+  await expect(page).toHaveURL(/\/login\?next=%2Fadmin%2Fsettings$/);
+
+  await page.getByLabel(/email/i).fill(ADMIN.email);
+  await page.getByLabel(/password/i).fill(ADMIN.password);
+  await page.getByRole("button", { name: /sign in/i }).click();
+  await expect(page).toHaveURL(/\/admin\/settings$/);
 });
 
 test("the login endpoint refuses a wrong role without leaking the reason", async ({ request }) => {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DONATE_NAV, PUBLIC_NAV } from "@/lib/nav";
+import { PUBLIC_NAV } from "@/lib/nav";
 import { getSettings, type SettingsValues } from "@/lib/settings";
 
 /**
@@ -24,28 +24,45 @@ export async function SiteFooter() {
     : "";
 
   return (
-    <footer className="mt-16 bg-green-900 text-white">
-      <div className="container-page grid gap-8 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+    <footer className="mt-16 bg-green-950 text-white relative overflow-hidden border-t-4 border-green-700">
+      {/* Subtle decorative background gradient */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-green-800/30 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="container-page relative z-10 grid gap-6 py-5 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="font-display text-lg font-semibold">Young Chakma Association</p>
-          <p className="mt-1 text-sm text-green-100">
-            {settings?.branchName ?? "Sumsilui Branch"} &middot; Mizoram &middot; Est. 1978
-          </p>
+          {/* Custom Typographic Logo (Dark Mode) */}
+          <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-col justify-center leading-none">
+              <span className="text-[14px] font-black uppercase tracking-[0.1em] text-green-50 mb-[2px]">
+                Sumsilui
+              </span>
+              <div className="flex w-full justify-between text-[8px] font-bold text-green-300/70 pl-[2px]">
+                <span>B</span><span>R</span><span>A</span><span>N</span><span>C</span><span>H</span>
+              </div>
+            </div>
+            <span className="font-display text-[26px] font-black leading-[0.75] text-white">
+              YCA
+            </span>
+          </div>
+
           {settings?.registrationNo ? (
-            <p className="mt-1 text-xs text-white/60">Reg. {settings.registrationNo}</p>
+            <p className="text-[10px] font-semibold tracking-widest text-green-400 uppercase">Reg. No. {settings.registrationNo}</p>
           ) : null}
-          <p className="mt-4 max-w-prose text-sm leading-6 text-white/80">
-            The branch publishes its notices, works and accounts in public view so that any member
+          <p className="mt-2 max-w-prose text-[11px] leading-5 text-white/70">
+            The branch publishes its notices, works, and accounts in public view so that any member
             can see what has been decided, what has been built, and what has been spent.
           </p>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-green-100">Sections</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {[...PUBLIC_NAV, DONATE_NAV].map((item) => (
+        <nav aria-label="Footer Navigation">
+          <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-green-400">Sections</p>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
+            {PUBLIC_NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-white/90 hover:text-white hover:underline">
+                <Link 
+                  href={item.href} 
+                  className="text-white/70 transition-colors hover:text-white hover:underline underline-offset-2"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -54,53 +71,53 @@ export async function SiteFooter() {
         </nav>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-green-100">Contact</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-green-400">Contact & Address</p>
           {settings ? (
-            <div className="mt-3 space-y-1.5 text-sm text-white/85">
-              {address ? <address className="not-italic">{address}</address> : null}
-              {settings.phone ? <p>Phone: {settings.phone}</p> : null}
+            <div className="mt-2 space-y-1 text-[11px] text-white/70">
+              {address ? <address className="not-italic leading-relaxed">{address}</address> : null}
+              {settings.phone ? <p>Phone: <span className="text-white">{settings.phone}</span></p> : null}
               {settings.email ? (
                 <p>
-                  <a href={`mailto:${settings.email}`} className="underline hover:text-white">
+                  <a href={`mailto:${settings.email}`} className="transition-colors hover:text-white hover:underline underline-offset-2">
                     {settings.email}
                   </a>
                 </p>
               ) : null}
               {settings.facebookUrl ? (
-                <p>
+                <p className="pt-1">
                   <a
                     href={settings.facebookUrl}
                     rel="me noreferrer"
                     target="_blank"
-                    className="underline hover:text-white"
+                    className="inline-flex items-center gap-1 font-medium text-green-300 transition-colors hover:text-green-200 hover:underline underline-offset-2"
                   >
-                    Facebook
+                    Follow us on Facebook &rarr;
                   </a>
                 </p>
               ) : null}
               {!settings.phone && !settings.email && !address ? (
-                <p className="text-white/60">Not published yet.</p>
+                <p className="text-white/50">Contact details not published yet.</p>
               ) : null}
             </div>
           ) : (
-            <p className="mt-3 text-sm text-white/70">
+            <p className="mt-2 text-[11px] text-white/50">
               Details are temporarily unavailable — please try again.
             </p>
           )}
         </div>
       </div>
 
-      <div className="border-t border-white/15">
-        <div className="container-page flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-white/70">
+      <div className="relative z-10 border-t border-white/10 bg-red-700">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-3 text-[10px] text-white/90 sm:flex-row">
           <p>
             &copy; {new Date().getFullYear()} {settings?.branchName ?? "Young Chakma Association"}.
-            {settings?.footerNote ? ` ${settings.footerNote}` : ""}
+            {settings?.footerNote ? ` ${settings.footerNote}` : " All rights reserved."}
           </p>
-          <p>
-            Office-bearers:{" "}
-            <Link href="/admin" className="underline underline-offset-2 hover:text-white">
-              sign in
-            </Link>
+          <p className="flex items-center gap-2 font-medium tracking-wide">
+            <span className="text-white/80">Made By</span>
+            <span className="font-bold text-white">
+              M3 and <span className="font-display tracking-[0.2em] text-green-300">NABIN</span> Antity
+            </span>
           </p>
         </div>
       </div>

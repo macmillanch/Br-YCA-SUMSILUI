@@ -19,7 +19,7 @@ export default async function ExecutiveMembersPage() {
       <PageHeader
         eyebrow="Who runs this branch"
         title="Executive members"
-        description="The office-bearers in post for the current term, listed in the order the branch sets. Where an office-bearer has agreed to be contacted, a phone number and an email address appear on their card."
+        description="The office-bearers in post for the current term, listed in the order the branch sets."
       />
 
       {committee.state === "unavailable" ? <SectionUnavailable what="The office-bearer list" many={false} /> : null}
@@ -38,10 +38,23 @@ export default async function ExecutiveMembersPage() {
               <h2 id={`committee-${section.type}`} className="text-xl">
                 {section.label}
               </h2>
-              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {section.members.map((member) => (
-                  <MemberCard key={member.name} member={member} />
-                ))}
+              <ul className="mt-5 flex flex-wrap justify-center gap-4">
+                {section.members.map((member, i) => {
+                  // Default to 3 items per row (centers the remainder)
+                  let widthClass = "lg:w-[calc(33.333%-0.67rem)]";
+                  // Office bearers use 4 items per row after the first 3
+                  if (section.type === "office_bearer" && i >= 3) {
+                    widthClass = "lg:w-[calc(25%-0.75rem)]";
+                  }
+                  
+                  return (
+                    <MemberCard
+                      key={member.id}
+                      member={member}
+                      className={`w-full sm:w-[calc(50%-0.5rem)] ${widthClass}`}
+                    />
+                  );
+                })}
               </ul>
             </section>
           ))
@@ -56,9 +69,13 @@ export default async function ExecutiveMembersPage() {
             Those who held these offices in an earlier term. The branch keeps the record so that
             members can see the succession of hands it has passed through.
           </p>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap justify-center gap-4">
             {committee.past.map((member) => (
-              <MemberCard key={member.name} member={member} />
+              <MemberCard
+                key={member.id}
+                member={member}
+                className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+              />
             ))}
           </ul>
         </section>

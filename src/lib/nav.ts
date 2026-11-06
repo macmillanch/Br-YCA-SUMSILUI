@@ -7,12 +7,12 @@ export const PUBLIC_NAV: readonly NavItem[] = [
   { href: "/executive-members", label: "Members" },
   { href: "/notices", label: "Notices" },
   { href: "/works", label: "Works" },
+  { href: "/annual-meet-2027", label: "Annual Meet" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/finance", label: "Finance" },
   { href: "/contact", label: "Contact" },
 ];
 
-export const DONATE_NAV: NavItem = { href: "/donate", label: "Donate" };
+
 
 /**
  * Marks the nav entry for the page currently being rendered. `usePathname`
@@ -55,6 +55,7 @@ export const NAV_ITEMS: readonly AdminNavItem[] = [
   { href: "/admin/gallery", label: "Gallery", roles: ["editor", "treasurer"], ready: true },
   { href: "/admin/finance", label: "Finance", roles: ["treasurer"], ready: true },
   { href: "/admin/donations", label: "Donations", roles: ["treasurer"], ready: true },
+  { href: "/admin/registrations", label: "Registrations", roles: ["editor", "treasurer"], ready: true },
   { href: "/admin/settings", label: "Settings", roles: [], ready: true },
   { href: "/admin/users", label: "Users", roles: [], ready: true },
 ];

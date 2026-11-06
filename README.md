@@ -5,9 +5,10 @@ notices, work progress, photographs and — once the branch keeps its ledger her
 financial records; an admin area for office-bearers.
 
 Live now: notices and press releases, the committee and member register, works
-with dated progress reports, the photograph gallery, and the year's accounts —
-the treasurer keeps a ledger of vouchers per financial year, and every figure on
-the public pages is totalled from those lines. Nothing publishes a number nobody
+with dated progress reports, the photograph gallery, delegate registration for
+the Annual Meet 2027, and the year's accounts — the treasurer keeps a ledger of
+vouchers per financial year, and every figure on the public pages is totalled
+from those lines. Nothing publishes a number nobody
 entered: a page with no year open says so, and a page during an outage says it
 cannot read the figures rather than printing `₹0`.
 
@@ -87,8 +88,9 @@ browse the database in `.env.local`.
   got, and only the empty one may say "not published yet" — through an outage the
   section says it is temporarily unavailable, so a database that cannot be
   reached never reads as a branch that has published nothing.
-- The design tokens in `src/app/globals.css` come from the YCA emblem. Red is an
-  accent, not a fill.
+- The design tokens in `src/app/globals.css` are the design contract: emerald and
+  slate, translucent paper, and a 1200 px `container-page`. Red is an accent, not
+  a fill. `tests/unit/scaffold.test.ts` fails if a token or the width drifts.
 
 ## Keeping the accounts
 
@@ -115,15 +117,28 @@ fixed list, amounts in rupees that become integer paise.
 | Role | Can do |
 | --- | --- |
 | `super_admin` | everything, including other accounts and branch settings |
-| `treasurer` | the year's vouchers and contributions, plus what an editor can do — but not opening, closing or reopening a year |
-| `editor` | notices, members, works and gallery |
+| `treasurer` | the year's vouchers and contributions, plus the Annual Meet register and what an editor can do — but not opening, closing or reopening a year |
+| `editor` | notices, members, works, gallery and the Annual Meet register |
 
 Deactivating an account signs it out on its next request — the sessions are
 deleted, not flagged. No one can change their own role or deactivate themselves,
 so keep at least two super-admin accounts.
 
+## Annual Meet registration
+
+Branch and zonal delegates register at `/annual-meet-2027/register`. A delegation
+is one record; its name and every office-bearer mobile number it gives are
+unique, enforced by indexes rather than a check-then-insert. The form is
+rate-limited per IP and carries a honeypot, so a script is refused without a
+captcha.
+
+Nothing verifies the phone number: it is the office's contact for the delegation,
+not a login. The office opens **Admin → Registrations**, filters by status, marks
+a delegation confirmed or waitlisted, and downloads the same list as CSV. A
+rejected duplicate says which fact is already on the register — the name, or the
+number and the delegation holding it.
+
 ## Design and plans
 
 - `docs/superpowers/specs/` — the approved design
-- `docs/superpowers/plans/` — build phases: 1 foundation, 2 content, 3 finance,
-  4 public polish
+- `docs/superpowers/plans/` — build phases: 1 foundation, 2 content, 3 finance

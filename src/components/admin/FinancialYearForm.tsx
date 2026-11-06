@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import { rupeesInputToPaise } from "@/lib/money";
 
 /**
@@ -54,6 +55,7 @@ export function FinancialYearForm() {
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(
           body?.error?.fieldErrors ?? {

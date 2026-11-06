@@ -54,6 +54,10 @@ There is **no** `SESSION_SECRET`. Sessions are random 32-byte tokens stored
 hashed in the `sessions` collection, so there is nothing to sign and nothing to
 rotate if the site is redeploied — a signed-in editor stays signed in.
 
+There are **no Firebase keys** either. Annual Meet registration does not verify a
+phone number: the form is throttled per IP and carries a honeypot, and the office
+confirms each delegation from **Admin → Registrations**.
+
 ---
 
 ## 2. Cloudinary
@@ -123,6 +127,13 @@ shows up as a slow listing rather than an error, so it is easy to forget. If an
 existing index's keys change but keep its name, Atlas will refuse the new
 definition — drop the old index in **Data Explorer → Indexes** and re-run the
 seed.
+
+`registrations` carries two unique indexes: `searchName` and the sparse `phones`
+array. Entries written before the hardening (the earlier OTP form stored the
+three numbers as typed, with no `phones` or `status`) are skipped by the sparse
+index and read as **Pending**. They are not retroactively protected: re-save a
+legacy delegation from the admin screen, or remove test rows, before relying on
+phone uniqueness. Every new submission is protected immediately.
 
 ---
 

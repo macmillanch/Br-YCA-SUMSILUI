@@ -51,6 +51,8 @@ function memberData(name: string, over: Record<string, unknown> = {}) {
     position: "",
     fatherName: FATHER,
     term: "",
+    qualification: "",
+    dateOfBirth: "",
     order: 0,
     current: true,
     showContactPublicly: false,

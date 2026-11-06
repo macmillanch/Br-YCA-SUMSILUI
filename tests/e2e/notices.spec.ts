@@ -113,7 +113,7 @@ test("a notice stays a draft until an editor publishes it", async ({ page }) => 
   await page.goto(`/notices/${SLUG}`);
   await expect(page.getByRole("heading", { name: TITLE, exact: true })).toBeVisible();
   await expect(page.getByText("Date of the event")).toBeVisible();
-  await expect(page.getByText("2 October 2026")).toBeVisible();
+  await expect(page.getByText("2 October 2026", { exact: true })).toBeVisible();
   await expect(page.getByText("Branch office, Sumsilui")).toBeVisible();
 
   // Exactly the two languages that were written — no empty Bangla panel.

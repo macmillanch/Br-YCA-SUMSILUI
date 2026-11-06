@@ -2,13 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import { shortDate } from "@/lib/dates";
+import { draftKey } from "@/lib/drafts";
 import { putReportInPlace } from "@/lib/project-timeline";
 import type { AdminProjectUpdate } from "@/lib/projects";
 
 const FIELD_CLASS =
   "w-full rounded-[4px] border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-green-700";
+
+/** What is being typed for the next line of the timeline. */
+type ReportDraft = { date: string; percent: string; text: string };
+
+const UNTYPED: ReportDraft = { date: "", percent: "", text: "" };
 
 /**
  * The progress timeline, maintained one dated line at a time.
@@ -17,6 +25,9 @@ const FIELD_CLASS =
  * and rewriting that record after the fact would leave the site holding a
  * statement nobody made on the date it carries. A wrong line is removed and a
  * new one is added with the date it was actually observed.
+ *
+ * A report being typed is held in this tab against its own work, so a session
+ * that ends over the notebook brings the sentence back.
  */
 export function ProjectUpdates({
   projectId,
@@ -33,9 +44,10 @@ export function ProjectUpdates({
   // disappear. Whenever the server's copy arrives it wins, so nothing the panel
   // is holding on to outlives the record it came from.
   const [rows, setRows] = useState<AdminProjectUpdate[]>(updates);
-  const [date, setDate] = useState("");
-  const [percent, setPercent] = useState("");
-  const [text, setText] = useState("");
+  const [report, setReport] = useDraftedValues<ReportDraft>(
+    draftKey("report", projectId),
+    UNTYPED,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -44,6 +56,12 @@ export function ProjectUpdates({
   useEffect(() => {
     setRows(updates);
   }, [updates]);
+
+  const { date, percent, text } = report;
+
+  function setField<K extends keyof ReportDraft>(key: K, value: ReportDraft[K]) {
+    setReport((prev) => ({ ...prev, [key]: value }));
+  }
 
   async function add() {
     // A blank box would reach the server as an empty string, which becomes 0 —
@@ -68,6 +86,7 @@ export function ProjectUpdates({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(
           body?.error?.fieldErrors ?? {
@@ -79,9 +98,7 @@ export function ProjectUpdates({
 
       const savedUpdate = body?.data?.update;
       if (savedUpdate) setRows((prev) => putReportInPlace(prev, savedUpdate));
-      setDate("");
-      setPercent("");
-      setText("");
+      setReport(UNTYPED);
       setSaved(true);
       router.refresh();
     } catch {
@@ -136,7 +153,7 @@ export function ProjectUpdates({
             <span className="mb-1 block font-medium text-ink">Date of the report</span>
             <input
               value={date}
-              onChange={(event) => setDate(event.target.value)}
+              onChange={(event) => setField("date", event.target.value)}
               placeholder="2026-09-24"
               className={FIELD_CLASS}
             />
@@ -150,7 +167,7 @@ export function ProjectUpdates({
               max={100}
               step={1}
               value={percent}
-              onChange={(event) => setPercent(event.target.value)}
+              onChange={(event) => setField("percent", event.target.value)}
               className={FIELD_CLASS}
             />
             {errors.percentComplete ? (
@@ -164,7 +181,7 @@ export function ProjectUpdates({
           <textarea
             rows={3}
             value={text}
-            onChange={(event) => setText(event.target.value)}
+            onChange={(event) => setField("text", event.target.value)}
             className={FIELD_CLASS}
           />
           {errors.text ? <span className="mt-1 block text-red-700">{errors.text}</span> : null}

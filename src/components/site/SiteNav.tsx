@@ -7,7 +7,7 @@ import { isActive, type NavItem } from "@/lib/nav";
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 
-export function SiteNav({ links, donate }: { links: readonly NavItem[]; donate: NavItem }) {
+export function SiteNav({ links }: { links: readonly NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -75,13 +75,13 @@ export function SiteNav({ links, donate }: { links: readonly NavItem[]; donate: 
               </Link>
             </li>
           ))}
+
           <li>
             <Link
-              href={donate.href}
-              aria-current={isActive(donate, pathname) ? "page" : undefined}
-              className="rounded-[4px] bg-red-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-red-700/90"
+              href="/admin"
+              className="rounded-[4px] border border-green-900/20 bg-green-50 px-3.5 py-2 text-sm font-semibold text-green-900 hover:bg-green-100"
             >
-              {donate.label}
+              Sign in
             </Link>
           </li>
         </ul>
@@ -128,7 +128,7 @@ export function SiteNav({ links, donate }: { links: readonly NavItem[]; donate: 
         </div>
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-2">
           <ul className="divide-y divide-line">
-            {[...links, donate].map((item) => (
+            {links.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

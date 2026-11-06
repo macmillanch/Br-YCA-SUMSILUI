@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
 import { VoucherFields } from "@/components/admin/VoucherFields";
 import { Badge } from "@/components/ui/Badge";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import { longDate } from "@/lib/dates";
 import { formatPaise } from "@/lib/money";
 import type { AdminTransaction } from "@/lib/finance";
@@ -84,6 +85,7 @@ export function TransactionsTable({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors({
           ...body?.error?.fieldErrors,

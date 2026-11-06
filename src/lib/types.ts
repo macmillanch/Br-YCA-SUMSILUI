@@ -39,6 +39,54 @@ export type LoginAttemptDoc = {
   expiresAt: Date;
 };
 
+/* ------------------------------------------------------------ registration */
+
+export const REGISTRATION_ORG_TYPES = ["branch", "zonal"] as const;
+export type RegistrationOrgType = (typeof REGISTRATION_ORG_TYPES)[number];
+
+export const REGISTRATION_STATUSES = [
+  "pending",
+  "confirmed",
+  "waitlisted",
+  "declined",
+] as const;
+export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
+
+export const REGISTRATION_STATUS_LABEL: Record<RegistrationStatus, string> = {
+  pending: "Pending",
+  confirmed: "Confirmed",
+  waitlisted: "Waitlisted",
+  declined: "Declined",
+};
+
+/**
+ * One delegation's registration for the Annual Meet.
+ *
+ * `searchName` is the branch or zone name folded to a comparable form, and
+ * `phones` holds the contact numbers reduced to ten digits — both exist so the
+ * database, not a find-then-insert, is what refuses a second registration of
+ * the same delegation or the same office-bearer's number.
+ */
+export type RegistrationDoc = {
+  _id: ObjectId;
+  orgType: RegistrationOrgType;
+  orgName: string;
+  searchName: string;
+  delegateName: string;
+  memberCount: number;
+  presidentPhone: string;
+  vpPhone: string;
+  gsPhone: string;
+  /** The non-empty numbers above, normalized and de-duplicated. */
+  phones: string[];
+  accommodation: "yes" | "no";
+  status: RegistrationStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  statusChangedAt?: Date;
+  statusChangedById?: ObjectId | null;
+};
+
 export type SettingsDoc = {
   _id: ObjectId;
   key: "site";
@@ -154,6 +202,10 @@ export type MemberDoc = {
   fatherName?: string;
   /** e.g. `2026-2028`. */
   term?: string;
+  /** Highest qualification passed (e.g. M.A., B.A. B.Ed, Cl - X). */
+  qualification?: string;
+  /** Date of birth as written in the approval order; blank when not recorded. */
+  dateOfBirth?: string;
   photoUrl?: string;
   phone?: string;
   email?: string;

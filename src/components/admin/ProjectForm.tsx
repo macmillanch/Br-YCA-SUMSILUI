@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
+import { draftKey } from "@/lib/drafts";
 import { STATUS_LABEL } from "@/lib/labels";
 import { PAISE_PER_RUPEE } from "@/lib/money";
 import type { ProjectStatus } from "@/lib/types";
@@ -93,7 +96,13 @@ export function ProjectForm({
   initial?: ProjectInput;
 }) {
   const router = useRouter();
-  const [values, setValues] = useState<FormState>(initial ? toFormState(initial) : EMPTY);
+  // Held still across renders: what a draft is measured against cannot be a new
+  // object each time the screen redraws, or the tab is rewritten on every stroke.
+  const base = useMemo(() => (initial ? toFormState(initial) : EMPTY), [initial]);
+  const [values, setValues, discardDraft] = useDraftedValues<FormState>(
+    draftKey("project", projectId ?? null),
+    base,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -137,6 +146,7 @@ export function ProjectForm({
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors(
           body?.error?.fieldErrors ?? {
@@ -146,12 +156,18 @@ export function ProjectForm({
         return;
       }
 
+      discardDraft();
       setSaved(true);
       const id = body?.data?.project?.id;
       // A new work has no address of its own until the save lands, and the
-      // progress reports hang off that address.
-      if (!projectId && id) router.replace(`/admin/works/${id}`);
-      router.refresh();
+      // progress reports hang off that address. A refresh sent alongside the
+      // move would re-render the form's old route and can swallow the move, so
+      // the new record navigates and the existing one refreshes where it stands.
+      if (!projectId && id) {
+        router.replace(`/admin/works/${id}`);
+      } else {
+        router.refresh();
+      }
     } catch {
       setErrors({ form: "Network problem. Nothing was saved — please try again." });
     } finally {

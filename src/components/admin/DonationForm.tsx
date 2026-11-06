@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { DonationFields } from "@/components/admin/DonationFields";
+import { useDraftedValues } from "@/components/admin/useDraftedValues";
 import { Button } from "@/components/ui/Button";
+import { sessionEnded } from "@/lib/auth/sign-in-again";
 import {
   BLANK_DONATION,
   donationBodyOf,
   type DonationValues,
 } from "@/lib/donation-form";
+import { draftKey } from "@/lib/drafts";
 import { formatPaise } from "@/lib/money";
 import type { AdminDonation } from "@/lib/donations";
 
@@ -27,10 +30,16 @@ import type { AdminDonation } from "@/lib/donations";
  *
  * When no year will take an entry the form is not offered at all — the treasurer
  * would have to type a whole receipt before being told there is nowhere to put it.
+ *
+ * A half-recorded receipt is held in the tab while it is being typed, the same
+ * way a half-written notice is.
  */
 export function DonationForm({ lockMessage }: { lockMessage: string | null }) {
   const router = useRouter();
-  const [values, setValues] = useState<DonationValues>(BLANK_DONATION);
+  const [values, setValues] = useDraftedValues<DonationValues>(
+    draftKey("donation", null),
+    BLANK_DONATION,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [recorded, setRecorded] = useState<string | null>(null);
@@ -65,6 +74,7 @@ export function DonationForm({ lockMessage }: { lockMessage: string | null }) {
         error?: { message?: string; fieldErrors?: Record<string, string> };
       } | null;
 
+      if (sessionEnded(response)) return;
       if (!response.ok) {
         setErrors({
           ...body?.error?.fieldErrors,

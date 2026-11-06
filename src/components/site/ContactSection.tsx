@@ -94,16 +94,25 @@ export function ContactSection({
         </address>
       )}
 
-      <div className="rounded-[12px] border border-line bg-paper-alt p-6">
-        <h3 className="text-lg">How to reach the branch</h3>
-        <p className="mt-2 text-sm leading-6 text-ink-muted">
-          Office-bearers keep regular hours at the branch office. Members and well-wishers are welcome
-          to call, or to write to the Secretary about any matter the association handles.
-        </p>
-        <p className="mt-4 text-sm leading-6 text-ink-muted">
-          For anything that concerns accounts &mdash; a receipt, an audit query, or a donation you would
-          like acknowledged &mdash; write to the Treasurer through the same office address.
-        </p>
+      <div className="flex flex-col gap-6">
+        <div className="rounded-[12px] border border-line bg-paper-alt p-6">
+          <h3 className="text-lg font-semibold text-slate-900">How to reach the branch</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Office-bearers keep regular hours at the branch office. Members and well-wishers are welcome
+            to call, or to write to the Secretary about any matter the association handles.
+          </p>
+        </div>
+        <div className="relative h-[300px] w-full overflow-hidden rounded-[12px] border border-line shadow-sm sm:h-full sm:min-h-[250px]">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d416.68989746560266!2d92.64113564959868!3d22.591868500000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30b2b3150360f05f%3A0x618ed8110363a4c7!2sBr.%20Y.C.A%20office%20Sumsilui%20(Telshosora)!5e1!3m2!1sen!2sin!4v1790494590851!5m2!1sen!2sin" 
+            title="Google Maps location of Br. Y.C.A office Sumsilui"
+            className="absolute inset-0 h-full w-full"
+            style={{ border: 0 }} 
+            allowFullScreen 
+            loading="lazy" 
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </div>
   );
