@@ -273,7 +273,10 @@ export default async function HomePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/40">
-                  {content.notices.map((notice) => (
+                  {/* The newest issue is already carried in the dispatch bar
+                      above, so the table starts below it rather than naming the
+                      same notice twice on one page. */}
+                  {content.notices.slice(1).map((notice) => (
                     <tr key={notice.slug}>
                       <td className="px-space-md py-3 align-top">
                         <span className="rounded-editorial bg-surface-container px-2 py-1 font-label-caps text-[10px] uppercase font-bold text-primary">
