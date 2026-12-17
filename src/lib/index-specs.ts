@@ -15,6 +15,22 @@ export const COLLECTIONS = {
   loginAttempts: "loginAttempts",
   registrationAttempts: "registrationAttempts",
   registrations: "registrations",
+  delegateAccounts: "delegateAccounts",
+  delegateSessions: "delegateSessions",
+  delegateNotifications: "delegateNotifications",
+  delegateNotificationSubs: "delegateNotificationSubs",
+  notificationDeliveryAttempts: "notificationDeliveryAttempts",
+  // Annual Meet 2027 management
+  annualMeetDelegates: "annualMeetDelegates",
+  meetingCredentials: "meetingCredentials",
+  mealCollections: "mealCollections",
+  mealEntitlements: "mealEntitlements",
+  registrationAudit: "registrationAudit",
+  programmeSessions: "programmeSessions",
+  lateArrivalRequests: "lateArrivalRequests",
+  eventAnnouncements: "eventAnnouncements",
+  eventDocuments: "eventDocuments",
+  eventInfoPages: "eventInfoPages",
 } as const;
 
 export type CollectionName = keyof typeof COLLECTIONS;
@@ -29,6 +45,8 @@ export type IndexSpec = {
    * document missing the field would collide on the same null.
    */
   sparse?: boolean;
+  /** Restrict a unique index to matching documents (partial unique index). */
+  partialFilterExpression?: Document;
 };
 
 /**
@@ -82,5 +100,77 @@ export const INDEX_SPECS: Record<CollectionName, IndexSpec[]> = {
     { key: { phones: 1 }, unique: true, sparse: true },
     { key: { status: 1, createdAt: -1 } },
     { key: { createdAt: -1 } },
+  ],
+  delegateAccounts: [
+    { key: { username: 1 }, unique: true },
+    { key: { registrationId: 1, classification: 1 } },
+    { key: { status: 1, createdAt: -1 } },
+    { key: { createdAt: -1 } },
+  ],
+  delegateSessions: [
+    { key: { tokenHash: 1 }, unique: true },
+    { key: { delegateId: 1 } },
+    { key: { expiresAt: 1 }, expireAfterSeconds: 0 },
+  ],
+  delegateNotifications: [
+    { key: { delegateId: 1, createdAt: -1 } },
+    { key: { delegateId: 1, read: 1, createdAt: -1 } },
+    { key: { category: 1, createdAt: -1 } },
+  ],
+  delegateNotificationSubs: [
+    { key: { delegateId: 1, active: 1 } },
+    { key: { endpoint: 1 }, unique: true },
+  ],
+  notificationDeliveryAttempts: [
+    { key: { notificationId: 1, delegateId: 1 } },
+    { key: { delegateId: 1, createdAt: -1 } },
+    { key: { method: 1, status: 1 } },
+  ],
+  // Annual Meet 2027 management
+  annualMeetDelegates: [
+    { key: { registrationId: 1 }, unique: true },
+    { key: { delegationId: 1, name: 1 } },
+    { key: { mealStatus: 1, mealDate: 1 } },
+  ],
+  meetingCredentials: [
+    { key: { tokenHash: 1 }, unique: true },
+    // Exactly one ACTIVE credential per group, enforced by the database
+    // (Phase 4B-4 Step 3; applied via scripts/qr-active-credential-index.ts).
+    { key: { registrationId: 1 }, unique: true, partialFilterExpression: { revoked: false } },
+  ],
+  mealCollections: [
+    { key: { idempotencyKey: 1 }, unique: true },
+    { key: { registrationId: 1, mealSession: 1 } },
+    { key: { collectedById: 1, collectedAt: -1 } },
+    { key: { mealSession: 1, collectedAt: -1 } },
+  ],
+  mealEntitlements: [
+    { key: { registrationId: 1, mealSession: 1 }, unique: true },
+  ],
+  registrationAudit: [
+    { key: { registrationId: 1, createdAt: -1 } },
+    { key: { actorId: 1, createdAt: -1 } },
+  ],
+  programmeSessions: [
+    { key: { day: 1, order: 1 } },
+    { key: { day: 1, start: 1 } },
+    { key: { published: 1, day: 1, order: 1 } },
+  ],
+  lateArrivalRequests: [
+    { key: { registrationId: 1, createdAt: -1 } },
+    { key: { status: 1, createdAt: -1 } },
+    { key: { requestedById: 1, createdAt: -1 } },
+  ],
+  eventAnnouncements: [
+    { key: { status: 1, publishedAt: -1 } },
+    { key: { status: 1, createdAt: -1 } },
+  ],
+  eventDocuments: [
+    { key: { status: 1, publishedAt: -1 } },
+    { key: { status: 1, createdAt: -1 } },
+  ],
+  eventInfoPages: [
+    { key: { key: 1 }, unique: true },
+    { key: { status: 1, publishedAt: -1 } },
   ],
 };

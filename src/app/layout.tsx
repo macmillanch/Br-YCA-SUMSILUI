@@ -37,20 +37,20 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Young Chakma Association — Sumsilui Branch, Mizoram",
-    template: "%s | YCA Sumsilui",
+    default: "Br. YCA Sumsilui — Independent Branch of YCA, Mizoram",
+    template: "%s | Br. YCA Sumsilui",
   },
   description:
-    "The public record of Young Chakma Association, Sumsilui Branch: notices and press releases, ongoing works, photo gallery, and year-by-year finances in public view.",
-  applicationName: "YCA Sumsilui",
+    "The public record of Br. YCA Sumsilui, an independent branch of the Young Chakma Association (YCA): notices and press releases, committee and member records, works, photo gallery, and year-by-year finances in public view.",
+  applicationName: "Br. YCA Sumsilui",
   metadataBase: new URL("https://yca-sumsilui.example"),
   openGraph: {
     type: "website",
-    siteName: "Young Chakma Association — Sumsilui Branch",
-    title: "Young Chakma Association — Sumsilui Branch, Mizoram",
+    siteName: "Br. YCA Sumsilui",
+    title: "Br. YCA Sumsilui — Independent Branch of YCA, Mizoram",
     description:
-      "Notices, ongoing works, gallery and public financial records of the Sumsilui branch of Young Chakma Association, Mizoram.",
-    images: [{ url: "/yca.jpg", width: 1280, height: 1280, alt: "Young Chakma Association emblem" }],
+      "Notices, committee records, works, gallery and public financial records of Br. YCA Sumsilui, an independent branch of YCA in Mizoram.",
+    images: [{ url: "/yca.jpg", width: 1280, height: 1280, alt: "YCA emblem used by Br. YCA Sumsilui" }],
   },
   icons: { icon: "/yca.jpg" },
 };

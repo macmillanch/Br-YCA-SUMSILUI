@@ -96,10 +96,10 @@ export function ContactSection({
 
       <div className="flex flex-col gap-6">
         <div className="rounded-[12px] border border-outline-variant bg-surface-container-lowest p-6">
-          <h3 className="text-lg font-semibold text-on-primary">How to reach the branch</h3>
+          <h3 className="text-lg font-semibold text-on-primary">How to reach Br. YCA Sumsilui</h3>
           <p className="mt-2 text-sm leading-6 text-on-surface">
             Office-bearers keep regular hours at the branch office. Members and well-wishers are welcome
-            to call, or to write to the Secretary about any matter the association handles.
+            to call, or to write to the Secretary about any matter the branch handles.
           </p>
         </div>
         <div className="relative h-[300px] w-full overflow-hidden rounded-[12px] border border-outline-variant shadow-sm sm:h-full sm:min-h-[250px]">

@@ -8,7 +8,7 @@ import { pageInfo, parsePageParam } from "@/lib/pagination";
 export const metadata: Metadata = {
   title: "Works",
   description:
-    "The projects Young Chakma Association, Sumsilui Branch has taken on — ongoing, proposed, completed and deferred — with the progress the branch has reported on each.",
+    "The projects Br. YCA Sumsilui has taken on — ongoing, proposed, completed and deferred — with the progress the branch has reported on each.",
 };
 
 export const revalidate = 300;

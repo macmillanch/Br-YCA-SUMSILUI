@@ -8,7 +8,7 @@ import { parsePageParam } from "@/lib/pagination";
 export const metadata: Metadata = {
   title: "Notices",
   description:
-    "Meeting notices, announcements and press releases issued by Young Chakma Association, Sumsilui Branch.",
+    "Meeting notices, announcements and press releases issued by Br. YCA Sumsilui.",
 };
 
 const KINDS: readonly NoticeKind[] = ["notice", "announcement", "press_release"];

@@ -1,4 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
+import { config as loadDotenv } from "dotenv";
+import { assertTestDatabaseConfig, DATABASE_BY_ENVIRONMENT } from "./src/lib/database-config";
+
+// Load the same local file the scripts use (shell values still win), then
+// fail closed BEFORE any server starts: Playwright may only ever run against
+// the explicit test binding (NODE_ENV=test + ycasumsilui_test). There is no
+// localhost/database fallback of any kind (Phase 4B-2).
+loadDotenv({ path: ".env.local" });
+
+const testDatabase = assertTestDatabaseConfig({
+  nodeEnv: "test",
+  mongoUri: process.env.MONGODB_URI,
+  mongoDatabase: DATABASE_BY_ENVIRONMENT.test,
+});
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -27,7 +41,9 @@ export default defineConfig({
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
     env: {
-      MONGODB_DB: process.env.MONGODB_DB_TEST ?? "yca_sumsilui_test",
+      NODE_ENV: "test",
+      MONGODB_URI: testDatabase.uri,
+      MONGODB_DATABASE: DATABASE_BY_ENVIRONMENT.test,
       BCRYPT_ROUNDS: "4",
       // The suite proves what the upload screen does *without* an image store, so
       // it must not depend on whether this machine's .env.local has keys in it.

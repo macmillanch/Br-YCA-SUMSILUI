@@ -5,7 +5,7 @@ import { getAboutContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Young Chakma Association was established in 1978. This page describes the association and its Sumsilui Branch.",
+    "Br. YCA Sumsilui is an independently administered branch affiliated with the Young Chakma Association (YCA). This page describes the Sumsilui Branch's history, mission and objectives.",
 };
 
 /**
@@ -29,20 +29,21 @@ export default async function AboutPage() {
     <div className="container-page max-w-3xl space-y-12 py-12">
       <PageHeader
         eyebrow="Who we are"
-        title="About the Association"
-        description="Young Chakma Association is a community association of the Chakma people of Mizoram. It is run by its members through an elected body of office-bearers."
+        title="About Br. YCA Sumsilui"
+        description="Br. YCA Sumsilui is an independent branch of the Young Chakma Association (YCA), serving its local community in Mizoram. It is administered by its own elected office-bearers."
       />
 
       <section aria-labelledby="about-history">
         <h2 id="about-history" className="mb-4 text-2xl font-bold text-on-primary">History</h2>
         <p className="text-[16px] leading-relaxed text-on-surface">
-          Young Chakma Association was established in 1978. Since then it has worked through branch
-          units, each run by its own office-bearers, on the association&rsquo;s standing appeal to its
-          members: <em>Do Help</em>.
+          Br. YCA Sumsilui is an independently administered branch affiliated with the Young Chakma
+          Association (YCA). The wider association traces its establishment to 1978 and has worked
+          through locally administered branches, each run by its own office-bearers, on its standing
+          appeal to its members: <em>Do Help</em>.
         </p>
         {about.foundedYear ? (
           <p className="mt-3 text-[16px] leading-relaxed text-on-surface">
-            The Sumsilui Branch was founded in {about.foundedYear}.
+            Br. YCA Sumsilui was founded in {about.foundedYear}.
           </p>
         ) : null}
         {about.registrationNo ? (
@@ -53,14 +54,14 @@ export default async function AboutPage() {
       </section>
 
       <section aria-labelledby="about-branch">
-        <h2 id="about-branch" className="mb-4 text-2xl font-bold text-on-primary">Sumsilui Branch</h2>
+        <h2 id="about-branch" className="mb-4 text-2xl font-bold text-on-primary">Br. YCA Sumsilui</h2>
         {about.unavailable ? (
           <SectionUnavailable what="The branch's own words" />
         ) : about.branchStory ? (
           <p className="whitespace-pre-line text-[16px] leading-relaxed text-on-surface">{about.branchStory}</p>
         ) : (
           <NotWrittenYet>
-            The office-bearers have not written the branch&rsquo;s own account of how it began and
+            Br. YCA Sumsilui&rsquo;s office-bearers have not written the branch&rsquo;s own account of how it began and
             what it does locally. It will appear here word for word from Admin&nbsp;&rarr;&nbsp;Settings.
           </NotWrittenYet>
         )}
@@ -76,7 +77,7 @@ export default async function AboutPage() {
           <p className="whitespace-pre-line text-[16px] leading-relaxed text-on-surface">{about.mission}</p>
         ) : (
           <NotWrittenYet>
-            The branch has not entered its mission and objectives yet. They will appear here as the
+            Br. YCA Sumsilui has not entered its mission and objectives yet. They will appear here as the
             office-bearers write them.
           </NotWrittenYet>
         )}

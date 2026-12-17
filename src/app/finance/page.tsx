@@ -16,7 +16,7 @@ const VOUCHERS_ON_SUMMARY_PAGE = 8;
 export const metadata: Metadata = {
   title: "Finance",
   description:
-    "Year-by-year income and expenditure of Young Chakma Association, Sumsilui Branch, published in public view.",
+    "Year-by-year income and expenditure of Br. YCA Sumsilui, published in public view.",
 };
 
 const DESCRIPTION =

@@ -41,33 +41,34 @@ export async function SiteFooter() {
         <div className="grid grid-cols-12 gap-gutter">
           <div className="col-span-12 pr-space-lg md:col-span-4">
             <div className="mb-space-md flex items-center gap-space-sm">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-round-card bg-surface-container-lowest p-1">
+              <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-round-card bg-white p-2">
                 <Image
                   src="/yca.jpg"
-                  alt="Official seal of the Young Chakma Association, Mizoram."
-                  width={40}
-                  height={40}
+                  alt="YCA emblem used by Br. YCA Sumsilui."
+                  width={96}
+                  height={96}
+                  sizes="48px"
                   className="h-full w-full object-contain"
                 />
               </span>
-              <span className="flex flex-col">
-                <span className="font-title-editorial text-title-editorial leading-tight text-on-primary">
-                  BR. YCA SUMSILUI
+              <span className="flex flex-col" aria-hidden="true">
+                <span className="font-title-editorial text-title-editorial leading-tight tracking-[0.18em] text-on-primary">
+                  SUMSILUI
                 </span>
-                <span className="font-label-caps text-[10px] uppercase tracking-wider text-on-primary-container">
-                  Young Chakma Association
+                <span className="font-label-caps text-[10px] uppercase tracking-[0.24em] text-on-primary-container">
+                  Branch YCA
                 </span>
               </span>
             </div>
 
             <p className="mb-space-md font-body-sm text-body-sm leading-relaxed text-on-primary-container">
               {settings?.missionText ||
-                "The branch publishes its notices, works, and accounts in public view so that any member can see what has been decided, what has been built, and what has been spent."}
+                "Br. YCA Sumsilui publishes its branch notices, works, and accounts in public view so that any member can see what has been decided, what has been built, and what has been spent."}
             </p>
 
             <div className="space-y-1 font-label-caps text-label-caps uppercase text-on-primary-container">
               {settings?.registrationNo ? <p>Reg. No. {settings.registrationNo}</p> : null}
-              {address ? <p>Headquarters: {address}</p> : null}
+              {address ? <p>Branch office: {address}</p> : null}
             </div>
           </div>
 
@@ -143,7 +144,7 @@ export async function SiteFooter() {
 
         <div className="mt-space-2xl flex flex-col items-center justify-between gap-space-sm border-t border-primary-container pt-space-md font-label-caps text-label-caps text-on-primary-container md:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {settings?.branchName ?? "Young Chakma Association"}.
+            &copy; {new Date().getFullYear()} {settings?.branchName ?? "Br. YCA Sumsilui"}.
             {settings?.footerNote ? ` ${settings.footerNote}` : " All rights reserved."}
           </p>
           <p className="flex items-center gap-2 font-medium tracking-wide">

@@ -49,7 +49,10 @@ export async function POST(request: NextRequest) {
     );
     await touchLastLogin(user._id);
 
-    const response = ok({ user: toPublicUser(user) });
+    // The token is returned in the body as well as the cookie so non-browser
+    // staff clients (the Flutter apps) can present it as a Bearer credential;
+    // browsers keep using the httpOnly cookie exactly as before.
+    const response = ok({ user: toPublicUser(user), token });
     response.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       secure: env.isProduction,

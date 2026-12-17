@@ -82,7 +82,8 @@ function stores(over: Partial<DonationStores> = {}) {
   const defaultStores: DonationStores = {
     insertTransaction: async () => ({ result: "written", transaction: voucher() }),
     replaceTransaction: async () => ({ result: "written", transaction: voucher() }),
-    deleteTransaction: async () => undefined,
+    deleteTransaction: async () => ({ result: "written", transaction: voucher() }),
+    lockedYearForTransaction: async () => null,
     findDonation: async () => null,
     insertDonation: async () => undefined,
     replaceDonation: async () => true,
@@ -441,7 +442,12 @@ describe("removeDonation", () => {
     const { fake, calls } = stores({ findDonation: async () => donationDoc() });
 
     expect(await removeDonation(DONATION, fake)).toEqual({ result: "written" });
-    expect(calls).toEqual(["findDonation", "deleteDonation", "deleteTransaction"]);
+    expect(calls).toEqual([
+      "findDonation",
+      "lockedYearForTransaction",
+      "deleteDonation",
+      "deleteTransaction",
+    ]);
   });
 
   it("leaves the voucher alone when there is no such donation", async () => {
@@ -449,5 +455,38 @@ describe("removeDonation", () => {
 
     expect(await removeDonation(DONATION, fake)).toEqual({ result: "not_found" });
     expect(calls).toEqual(["findDonation"]);
+  });
+
+  it("refuses a locked year's donation before deleting anything", async () => {
+    const { fake, calls } = stores({
+      findDonation: async () => donationDoc(),
+      lockedYearForTransaction: async () => A_YEAR,
+    });
+
+    expect(await removeDonation(DONATION, fake)).toEqual({ result: "locked", year: A_YEAR });
+    expect(calls).toEqual(["findDonation", "lockedYearForTransaction"]);
+  });
+
+  it("restores the donation if the voucher's year closes mid-removal", async () => {
+    const restored: DonationDoc[] = [];
+    const { fake, calls } = stores({
+      findDonation: async () => donationDoc(),
+      deleteTransaction: async () => ({ result: "locked", year: A_YEAR }),
+      insertDonation: async (doc) => {
+        restored.push(doc);
+      },
+    });
+
+    expect(await removeDonation(DONATION, fake)).toEqual({ result: "locked", year: A_YEAR });
+    expect(calls).toEqual([
+      "findDonation",
+      "lockedYearForTransaction",
+      "deleteDonation",
+      "deleteTransaction",
+      "insertDonation",
+    ]);
+    expect(restored).toHaveLength(1);
+    expect(restored[0]?.transactionId).toEqual(VOUCHER);
+    expect(restored[0]?.donorName).toBe("Sri Chakma Welfare Board");
   });
 });

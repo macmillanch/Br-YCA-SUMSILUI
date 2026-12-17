@@ -2,7 +2,9 @@ import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { collection } from "@/lib/db";
 import { COLLECTIONS } from "@/lib/index-specs";
-import type { SettingsDoc } from "@/lib/types";
+import type { Role, SettingsDoc } from "@/lib/types";
+
+export const READ_SETTINGS: readonly Role[] = ["editor", "treasurer"];
 
 const trimmed = (max: number) => z.string().trim().max(max);
 
@@ -37,6 +39,10 @@ export const SETTINGS_SCHEMA = z.object({
     z.string().trim().regex(/^[\w.\-]{2,}@[a-zA-Z]{2,}$/, "Use the name@bank UPI form"),
   ]),
   footerNote: trimmed(300),
+  meetPresidentName: trimmed(80),
+  meetPresidentPhone: trimmed(20),
+  meetGsName: trimmed(80),
+  meetGsPhone: trimmed(20),
 });
 
 export type SettingsValues = z.infer<typeof SETTINGS_SCHEMA>;
@@ -47,7 +53,7 @@ export type SettingsValues = z.infer<typeof SETTINGS_SCHEMA>;
  * plausible-looking invention.
  */
 export const DEFAULT_SETTINGS: SettingsValues = {
-  branchName: "Young Chakma Association, Sumsilui Branch",
+  branchName: "Br. YCA Sumsilui",
   registrationNo: "",
   branchFoundedYear: null,
   addressLine: "",
@@ -65,6 +71,10 @@ export const DEFAULT_SETTINGS: SettingsValues = {
   ifsc: "",
   upiId: "",
   footerNote: "",
+  meetPresidentName: "",
+  meetPresidentPhone: "",
+  meetGsName: "",
+  meetGsPhone: "",
 };
 
 export async function getSettings(): Promise<SettingsValues> {

@@ -473,8 +473,8 @@ export async function getCommittee(): Promise<CommitteePage> {
 
 /**
  * Reads `data/committee-2026-2028.json` and shapes it into a `CommitteePage`.
- * Phone numbers are never published: they are read from the file but dropped
- * before the payload reaches the browser.
+ * Phone numbers and dates of birth are never published: they are read from
+ * the file but dropped before the payload reaches the browser.
  */
 async function readCommitteeFallback(): Promise<CommitteePage | null> {
   let raw: { term: string; members: CommitteeRow[] };
@@ -492,7 +492,7 @@ async function readCommitteeFallback(): Promise<CommitteePage | null> {
     position: row.position || null,
     term,
     qualification: row.qualification || null,
-    dateOfBirth: row.dateOfBirth || null,
+    dateOfBirth: null,
     photoUrl: null,
     phone: null,
     email: null,
@@ -511,7 +511,8 @@ async function readCommitteeFallback(): Promise<CommitteePage | null> {
 }
 
 /**
- * One row from the approval-order JSON. `phone` is read but never published.
+ * One row from the approval-order JSON. `phone` and `dateOfBirth` are read
+ * but never published.
  */
 type CommitteeRow = {
   name: string;

@@ -3,11 +3,11 @@ import { revalidatePath } from "next/cache";
 import { fromError, ok, validationFail } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth/require-role";
 import { toObjectId } from "@/lib/mongo-oid";
-import { SETTINGS_SCHEMA, getSettings, upsertSettings } from "@/lib/settings";
+import { READ_SETTINGS, SETTINGS_SCHEMA, getSettings, upsertSettings } from "@/lib/settings";
 
 export async function GET(request: NextRequest) {
   try {
-    return await requireRole(request, ["editor", "treasurer"], async () =>
+    return await requireRole(request, READ_SETTINGS, async () =>
       ok({ settings: await getSettings() }),
     );
   } catch (error) {
@@ -17,8 +17,8 @@ export async function GET(request: NextRequest) {
 
 /**
  * The empty allowlist is the super-admin-only convention from `canAccess`.
- * This is the enforcement point for settings — the screen renders for anyone
- * signed in, and the server decides.
+ * This is the enforcement point for writes; the settings screen and its read
+ * are gated to `READ_SETTINGS` on the server as well.
  */
 export async function PATCH(request: NextRequest) {
   try {

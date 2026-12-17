@@ -36,40 +36,38 @@ export function Hero({ introduction }: { introduction: string | null }) {
           {/* Stitch's own `rounded-full` is a 12px corner, not a circle, so
               the seal sits in a white badge tile — which is what its render
               shows — and the art is contained, never cropped. */}
-          <span className="mb-space-md flex h-24 w-24 items-center justify-center rounded-round-card bg-surface-container-lowest p-2 shadow-2xl">
+          <span className="mb-space-md flex h-32 w-32 items-center justify-center rounded-round-card bg-white p-3 shadow-2xl ring-1 ring-white/50 sm:h-40 sm:w-40 sm:p-4 md:h-48 md:w-48">
             <Image
               src="/yca.jpg"
-              alt="Official seal of the Young Chakma Association, Mizoram: a lit oil lamp on a red field within a green ring."
-              width={88}
-              height={88}
+              alt="YCA emblem used by Br. YCA Sumsilui: a lit oil lamp on a red field within a green ring."
+              width={512}
+              height={512}
+              sizes="(max-width: 639px) 104px, (max-width: 767px) 128px, 160px"
               priority
               className="h-full w-full object-contain"
             />
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-round-card bg-on-primary/10 px-space-md py-1.5 backdrop-blur-md">
-            <span
-              aria-hidden
-              className="inline-block h-2 w-2 rounded-full bg-secondary-fixed"
-            />
-            <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-primary">
-              Young Chakma Association · Sumsilui Branch · Estd. 1978
-            </span>
           </span>
         </div>
 
         <h1
           id="hero-title"
+          aria-label="Br. YCA Sumsilui, independent branch of YCA"
           className="mb-space-md max-w-4xl font-display-hero text-display-hero-mobile leading-tight tracking-tight text-on-primary md:text-display-hero"
         >
-          Young Chakma Association
-          <span className="mt-3 block font-headline-md text-headline-md text-on-primary-container">
-            Sumsilui Branch · Mizoram
+          <span aria-hidden="true" className="block tracking-[0.28em] sm:tracking-[0.38em]">
+            SUMSILUI
+          </span>
+          <span
+            aria-hidden="true"
+            className="mt-3 block font-headline-md text-headline-md uppercase tracking-[0.22em] text-on-primary-container"
+          >
+            Branch YCA
           </span>
         </h1>
 
         <p className="mb-space-xl max-w-2xl font-body-lg text-body-lg leading-relaxed text-on-primary-container">
           {introduction ??
-            "The branch's notices, works and accounts appear here as its office-bearers record them."}
+            "Br. YCA Sumsilui's branch notices, works and accounts appear here as its office-bearers record them."}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-space-md">

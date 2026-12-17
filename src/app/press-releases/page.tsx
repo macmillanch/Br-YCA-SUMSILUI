@@ -8,7 +8,7 @@ import { parsePageParam } from "@/lib/pagination";
 export const metadata: Metadata = {
   title: "Press releases",
   description:
-    "Statements issued by Young Chakma Association, Sumsilui Branch to the press and to the public.",
+    "Statements issued by Br. YCA Sumsilui to the press and to the public.",
 };
 
 const PER_PAGE = 20;

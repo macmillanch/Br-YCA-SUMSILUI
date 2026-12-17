@@ -8,7 +8,7 @@ import { formatPaise } from "@/lib/money";
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "How to contribute to Young Chakma Association, Sumsilui Branch. Contributions are received by bank transfer; this page does not process payments.",
+    "How to contribute to Br. YCA Sumsilui. Contributions are received by bank transfer; this page does not process payments.",
 };
 
 export const revalidate = 300;
@@ -37,7 +37,7 @@ export default async function DonatePage() {
         <p className="font-semibold text-on-error">No payment is collected on this website.</p>
         <p className="mt-1">
           There is no card payment, no UPI checkout, and no link that takes money from a visitor. Money
-          reaches the association only through the account details below, or by handing a contribution
+          reaches Br. YCA Sumsilui only through the account details below, or by handing a contribution
           to an office-bearer. Receipts are issued by the Treasurer.
         </p>
       </div>
@@ -72,7 +72,7 @@ export default async function DonatePage() {
               ))}
             </dl>
             <p className="mt-3 text-xs leading-5 text-ink-muted">
-              Bank details are never invented on this site. The Treasurer enters the association&rsquo;s
+              Bank details are never invented on this site. The Treasurer enters the branch&rsquo;s
               real account once in Admin&nbsp;&rarr;&nbsp;Settings, and this page then reads it from
               there — so a corrected account number appears here without a redeploy.
             </p>

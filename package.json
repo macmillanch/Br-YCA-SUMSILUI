@@ -13,12 +13,16 @@
     "test:e2e": "npm run seed:test && playwright test",
     "seed": "tsx scripts/seed.ts",
     "seed:committee": "tsx scripts/seed-committee.ts",
-    "seed:test": "tsx scripts/seed-test-db.ts"
+    "seed:test": "tsx scripts/seed-test-db.ts",
+    "indexes:bootstrap": "tsx scripts/bootstrap-indexes.ts",
+    "indexes:qr-migration": "tsx scripts/qr-active-credential-index.ts"
   },
   "dependencies": {
     "bcryptjs": "2.4.3",
     "mongodb": "6.9.0",
+    "mongodb-memory-server": "^12.0.0",
     "next": "15.1.6",
+    "qrcode": "^1.5.4",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "zod": "3.24.1"
@@ -28,9 +32,13 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@types/bcryptjs": "2.4.6",
     "@types/node": "22.10.7",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
     "dotenv": "16.4.7",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.3",
     "tsx": "4.19.2",
     "typescript": "5.7.3",

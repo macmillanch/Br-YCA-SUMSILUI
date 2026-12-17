@@ -26,15 +26,15 @@ async function loadSettings(): Promise<SettingsValues | null> {
  * the seal, the wordmark, the site's own routes and the one ask — contribute.
  *
  * The links are the repository's routes, not the dead anchors the mock-up
- * stood in for them, and the seal is the association's own `/yca.jpg` rather
- * than the placeholder avatar Stitch had in its place.
+ * stood in for them, and the seal is the repository's YCA emblem asset
+ * (`/yca.jpg`) rather than the placeholder avatar Stitch had in its place.
  */
 export async function SiteHeader() {
   const settings = await loadSettings();
 
   const identity = [
-    "Young Chakma Association",
-    "Sumsilui Branch, Mizoram",
+    "Br. YCA Sumsilui",
+    "Independent branch of YCA · Mizoram",
     settings?.branchFoundedYear ? `Estd. ${settings.branchFoundedYear}` : null,
   ]
     .filter(Boolean)
@@ -87,21 +87,22 @@ export async function SiteHeader() {
 
       <div className="w-full border-b border-outline-variant/40 bg-surface-container-lowest">
         <div className="container-page flex h-20 items-center justify-between gap-space-md">
-          <Link href="/" className="flex shrink-0 items-center gap-space-sm">
+          <Link href="/" aria-label="Br. YCA Sumsilui, independent branch of YCA" className="flex shrink-0 items-center gap-space-sm">
             <Image
               src="/yca.jpg"
-              alt="Official seal of the Young Chakma Association, Mizoram: a lit oil lamp on a red field within a green ring, lettered YOUNG CHAKMA ASSOCIATION · MIZORAM."
-              width={64}
-              height={64}
+              alt="YCA emblem used by Br. YCA Sumsilui: a lit oil lamp on a red field within a green ring, lettered YOUNG CHAKMA ASSOCIATION · MIZORAM."
+              width={96}
+              height={96}
+              sizes="48px"
               priority
-              className="h-8 w-8 shrink-0 rounded-round-card bg-surface object-cover"
+              className="h-12 w-12 shrink-0 rounded-round-card bg-white object-contain"
             />
-            <span className="flex flex-col">
-              <span className="font-title-editorial text-title-editorial leading-tight tracking-tight text-primary">
-                BR. YCA SUMSILUI
+            <span className="flex flex-col" aria-hidden="true">
+              <span className="font-title-editorial text-title-editorial leading-tight tracking-[0.18em] text-primary">
+                SUMSILUI
               </span>
-              <span className="font-label-caps text-[10px] uppercase tracking-wider text-on-surface-variant">
-                Young Chakma Association
+              <span className="font-label-caps text-[10px] uppercase tracking-[0.24em] text-on-surface-variant">
+                Branch YCA
               </span>
             </span>
           </Link>

@@ -9,7 +9,7 @@ import { parsePageParam } from "@/lib/pagination";
 export const metadata: Metadata = {
   title: "Members",
   description:
-    "Search the register of community members of Young Chakma Association, Sumsilui Branch by name.",
+    "Search the register of Br. YCA Sumsilui members by name.",
 };
 
 export const revalidate = 300;

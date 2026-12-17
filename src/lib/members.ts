@@ -192,7 +192,9 @@ export function toFormValues(doc: MemberDoc): MemberInput {
 
 /**
  * The committee card. `showContactPublicly` off means the phone and email are
- * not merely hidden by the page — they are not in the payload at all.
+ * not merely hidden by the page — they are not in the payload at all. A date
+ * of birth is never in the public payload: it is an office record, carried
+ * only by the admin form values behind the member-management roles.
  */
 export function toPublicMember(doc: MemberDoc): PublicMember {
   const shared = doc.showContactPublicly;
@@ -202,7 +204,7 @@ export function toPublicMember(doc: MemberDoc): PublicMember {
     position: doc.position ?? null,
     term: doc.term ?? null,
     qualification: doc.qualification ?? null,
-    dateOfBirth: doc.dateOfBirth ?? null,
+    dateOfBirth: null,
     photoUrl: doc.photoUrl ?? null,
     phone: shared ? (doc.phone ?? null) : null,
     email: shared ? (doc.email ?? null) : null,

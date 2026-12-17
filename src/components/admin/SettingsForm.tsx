@@ -71,6 +71,16 @@ const GROUPS: { title: string; note?: string; fields: Field[] }[] = [
       { name: "upiId", label: "UPI ID", hint: "name@bank" },
     ],
   },
+  {
+    title: "Annual Meet 2027 Official Contacts",
+    note: "These official YCA contact details appear on all delegation QR cards, downloads, and WhatsApp shares.",
+    fields: [
+      { name: "meetPresidentName", label: "President's Name" },
+      { name: "meetPresidentPhone", label: "President's Phone Number", autoComplete: "tel" },
+      { name: "meetGsName", label: "General Secretary's Name" },
+      { name: "meetGsPhone", label: "General Secretary's Phone Number", autoComplete: "tel" },
+    ],
+  },
 ];
 
 const FIELD_CLASS =

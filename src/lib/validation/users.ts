@@ -7,7 +7,15 @@ import { PASSWORD_SCHEMA } from "./auth";
  * in src/lib/types.ts is `as const`, so passing it is a type error. The check
  * below is what keeps the two lists from drifting apart silently.
  */
-export const ROLE_SCHEMA = z.enum(["super_admin", "editor", "treasurer"]);
+export const ROLE_SCHEMA = z.enum([
+  "super_admin",
+  "editor",
+  "treasurer",
+  "food_staff",
+  "receptionist",
+  "registration_office",
+  "group_leader",
+]);
 
 type RoleDrift = Role extends z.infer<typeof ROLE_SCHEMA> ? true : false;
 const rolesAgree: RoleDrift = true;

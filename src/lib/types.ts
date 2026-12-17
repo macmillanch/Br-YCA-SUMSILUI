@@ -7,7 +7,15 @@ import type { ObjectId } from "mongodb";
  * fails that constraint and forces a cast at every call site.
  */
 
-export const ROLES = ["super_admin", "editor", "treasurer"] as const;
+export const ROLES = [
+  "super_admin",
+  "editor",
+  "treasurer",
+  "food_staff",
+  "receptionist",
+  "registration_office",
+  "group_leader",
+] as const;
 export type Role = (typeof ROLES)[number];
 
 export type UserDoc = {
@@ -20,6 +28,8 @@ export type UserDoc = {
   active: boolean;
   lastLoginAt?: Date;
   createdAt: Date;
+  /** For group_leader role: links this leader to their delegation. */
+  registrationId?: ObjectId | null;
 };
 
 export type SessionDoc = {
@@ -75,7 +85,6 @@ export type RegistrationDoc = {
   delegateName: string;
   memberCount: number;
   presidentPhone: string;
-  vpPhone: string;
   gsPhone: string;
   /** The non-empty numbers above, normalized and de-duplicated. */
   phones: string[];
@@ -85,6 +94,50 @@ export type RegistrationDoc = {
   updatedAt: Date;
   statusChangedAt?: Date;
   statusChangedById?: ObjectId | null;
+  /* Annual Meet desk workflow: verification stamps are who/when evidence, the
+     audit collection below is the full history. Names are snapshotted so the
+     desk screens never need a second lookup to say who verified a delegation. */
+  phoneVerifiedAt?: Date | null;
+  phoneVerifiedById?: ObjectId | null;
+  phoneVerifiedByName?: string | null;
+  arrivalVerifiedAt?: Date | null;
+  arrivalVerifiedById?: ObjectId | null;
+  arrivalVerifiedByName?: string | null;
+  arrivalReviewedAt?: Date | null;
+  arrivalReviewedById?: ObjectId | null;
+  arrivalReviewedByName?: string | null;
+  arrivalReviewDecision?: "accepted" | "rejected" | null;
+};
+
+export type RegistrationAuditAction =
+  | "status_changed"
+  | "phone_verified"
+  | "arrival_verified"
+  | "arrival_reviewed"
+  | "details_edited"
+  | "delegate_count_corrected"
+  | "correction_reported"
+  | "qr_issued"
+  | "qr_regenerated"
+  | "qr_retrieved"
+  | "qr_card_downloaded"
+  | "meal_count_recorded"
+  | "meal_count_corrected"
+  | "late_arrival_requested"
+  | "late_arrival_decided"
+  | "registrations_exported";
+
+/** One immutable entry in a delegation's desk history. Never updated or deleted. */
+export type RegistrationAuditDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId | null;
+  action: RegistrationAuditAction;
+  actorId: ObjectId | null;
+  actorRole: Role | null;
+  actorName: string | null;
+  reason?: string | null;
+  details?: Record<string, unknown> | null;
+  createdAt: Date;
 };
 
 export type SettingsDoc = {
@@ -121,6 +174,73 @@ export type PublicUser = {
   lastLoginAt: string | null;
 };
 
+export const DELEGATE_CLASSIFICATIONS = ["zone", "branch", "special"] as const;
+export type DelegateClassification = (typeof DELEGATE_CLASSIFICATIONS)[number];
+
+export type DelegateAccountStatus = "active" | "suspended" | "revoked";
+
+export type DelegateAccountDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId | null;
+  delegateName: string;
+  classification: DelegateClassification;
+  zone?: string;
+  branch?: string;
+  specialDesignation?: string;
+  specialReason?: string;
+  specialOrganization?: string;
+  username: string;
+  passwordHash: string;
+  status: DelegateAccountStatus;
+  firstLogin: boolean;
+  lastLoginAt?: Date;
+  notificationEnabled: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type DelegateSessionDoc = {
+  _id: ObjectId;
+  tokenHash: string;
+  delegateId: ObjectId;
+  expiresAt: Date;
+  createdAt: Date;
+  userAgent?: string;
+};
+
+export type DelegateNotificationCategory = "food_ready" | "session_reminder" | "announcement" | "account_update";
+
+export type DelegateNotificationDoc = {
+  _id: ObjectId;
+  delegateId: ObjectId;
+  category: DelegateNotificationCategory;
+  title: string;
+  body: string;
+  read: boolean;
+  createdAt: Date;
+};
+
+export type DelegateNotificationSubDoc = {
+  _id: ObjectId;
+  delegateId: ObjectId;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type NotificationDeliveryAttemptDoc = {
+  _id: ObjectId;
+  notificationId: ObjectId;
+  delegateId: ObjectId;
+  method: "in_app" | "web_push";
+  status: "pending" | "sent" | "failed";
+  error?: string;
+  createdAt: Date;
+};
+
 export type AuthContext = {
   user: UserDoc;
   sessionId: ObjectId;
@@ -130,6 +250,10 @@ export const ROLE_LABEL: Record<Role, string> = {
   super_admin: "Super admin",
   editor: "Editor",
   treasurer: "Treasurer",
+  food_staff: "Food staff",
+  receptionist: "Receptionist",
+  registration_office: "Registration office",
+  group_leader: "Group Leader",
 };
 
 /* ------------------------------------------------------------------ content */
@@ -378,4 +502,192 @@ export type DonationDoc = {
   recordedById: ObjectId | null;
   createdAt: Date;
   updatedAt: Date;
+};
+
+/* ------------------------------------------------- annual meet 2027 */
+
+export const MEAL_TYPES = ["breakfast", "lunch", "dinner"] as const;
+export type MealType = (typeof MEAL_TYPES)[number];
+
+export const SESSION_TYPES = ["plenary", "session", "meal", "break", "ceremony", "cultural"] as const;
+export type SessionType = (typeof SESSION_TYPES)[number];
+
+export type ProgrammeSessionDoc = {
+  _id: ObjectId;
+  day: number;
+  title: string;
+  description: string;
+  start: number;
+  end: number;
+  venue: string;
+  zone: string;
+  type: SessionType;
+  order: number;
+  published: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  updatedById?: ObjectId | null;
+};
+
+export type AnnualMeetDelegateDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId;
+  delegationId: ObjectId;
+  orgType: RegistrationOrgType;
+  orgName: string;
+  searchName: string;
+  delegateName: string;
+  memberCount: number;
+  phones: string[];
+  accommodation: "yes" | "no";
+  status: RegistrationStatus;
+  arrivalStatus: "REGISTERED" | "REPORTED_ARRIVED" | "ARRIVED" | "NOT_ARRIVED";
+  mealAllowance: Record<MealType, number>;
+  mealCollected: Record<MealType, { date: string; people: number }[]>;
+  qrTokenHash: string | null;
+  /** JSON-stringified EncryptedQrToken for reprint/download (when encryption configured). */
+  qrTokenEnc: string | null;
+  qrTokenRevoked: boolean;
+  generalMealPermission?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  createdById: ObjectId | null;
+  updatedById?: ObjectId | null;
+};
+
+export type MeetingCredentialDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId;
+  tokenHash: string;
+  /**
+   * AES-256-GCM encrypted token (Phase 4B-4 Step 3), present only when
+   * QR_TOKEN_ENCRYPTION_KEY was configured at issuance. Enables
+   * authorized reprint of the same credential; verification always
+   * uses tokenHash. Legacy rows may omit it.
+   */
+  tokenEnc?: { iv: string; tag: string; data: string } | null;
+  revoked: boolean;
+  issuedAt: Date;
+  revokedAt?: Date;
+  revokedById?: ObjectId | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type MealSessionKey = "18_lunch" | "18_dinner" | "19_lunch" | "19_dinner";
+
+export type MealEntitlementDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId;
+  mealSession: MealSessionKey;
+  entitledCount: number;
+  redeemedCount: number;
+  updatedAt: Date;
+};
+
+export type MealCollectionDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId;
+  credentialId: ObjectId;
+  mealSession: MealSessionKey;
+  mealDate: string;
+  mealType: "lunch" | "dinner";
+  /** Permitted quantity actually served under entitlement (legacy name). */
+  peopleCount: number;
+  remainingCount: number;
+  collectedAt: Date;
+  collectedById: ObjectId | null;
+  idempotencyKey: string;
+  /**
+   * Kitchen-count breakdown (Master Backend §7). Older scanner records may
+   * omit these; readers fall back to `peopleCount` as the permitted quantity
+   * with zero excess. `actualCount` is the physical headcount presented,
+   * `permittedCount` is what the entitlement allowed, and `excessCount` is
+   * the difference — recorded, never silently served or hidden.
+   */
+  actualCount?: number;
+  permittedCount?: number;
+  excessCount?: number;
+  countSource?: "scanner_redemption" | "kitchen_count";
+  recordStatus?: "recorded" | "corrected" | "cancelled";
+  /** Pre-correction values, retained the first time a count is corrected. */
+  originalActualCount?: number;
+  originalPermittedCount?: number;
+  correctedAt?: Date;
+  correctedById?: ObjectId | null;
+  correctionReason?: string;
+};
+
+export type LateArrivalStatus = "pending" | "approved" | "rejected";
+
+/**
+ * A group's late-arrival notice for food planning only (Master Backend §10).
+ * A decision here never changes the registered delegate count or any meal
+ * entitlement, and is never general event attendance/admission approval.
+ */
+export type LateArrivalRequestDoc = {
+  _id: ObjectId;
+  registrationId: ObjectId;
+  requestedCount: number;
+  delegateNames?: string[];
+  expectedArrivalAt?: Date | null;
+  reason: string;
+  explanation?: string;
+  status: LateArrivalStatus;
+  remarks?: string | null;
+  requestedByType: "delegate" | "staff";
+  requestedById: ObjectId | null;
+  requestedByName: string | null;
+  decidedById?: ObjectId | null;
+  decidedByName?: string | null;
+  decidedAt?: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export const EVENT_CONTENT_STATUSES = ["draft", "published"] as const;
+export type EventContentStatus = (typeof EVENT_CONTENT_STATUSES)[number];
+
+export const EVENT_INFO_KEYS = ["overview", "venue", "travel", "guidelines", "contacts", "emergency"] as const;
+export type EventInfoKey = (typeof EVENT_INFO_KEYS)[number];
+
+export type EventAnnouncementDoc = {
+  _id: ObjectId;
+  title: string;
+  body: string;
+  status: EventContentStatus;
+  publishedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdById: ObjectId | null;
+  updatedById: ObjectId | null;
+};
+
+export type EventDocumentDoc = {
+  _id: ObjectId;
+  title: string;
+  description: string;
+  url: string;
+  fileName: string;
+  mimeType: string | null;
+  sizeBytes: number | null;
+  status: EventContentStatus;
+  publishedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdById: ObjectId | null;
+  updatedById: ObjectId | null;
+};
+
+export type EventInfoPageDoc = {
+  _id: ObjectId;
+  key: EventInfoKey;
+  title: string;
+  body: string;
+  status: EventContentStatus;
+  publishedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdById: ObjectId | null;
+  updatedById: ObjectId | null;
 };

@@ -3,9 +3,12 @@ import type { PublicRead } from "@/lib/content";
 import { collection } from "@/lib/db";
 import { COLLECTIONS } from "@/lib/index-specs";
 import {
+  getFinancialYear,
+  getTransaction,
   insertTransaction,
   removeTransaction,
   replaceTransaction,
+  yearIsClosed,
   type TransactionWriteOptions,
   type TransactionInsert,
   type TransactionWrite,
@@ -15,7 +18,7 @@ import type {
   TransactionEditInput,
   TransactionInput,
 } from "@/lib/validation/finance";
-import type { DonationDoc, TransactionDoc } from "@/lib/types";
+import type { DonationDoc, FinancialYearDoc, TransactionDoc } from "@/lib/types";
 
 /**
  * A contribution, and the ledger line it has to leave behind.
@@ -60,7 +63,8 @@ export type DonationStores = {
     byId: ObjectId,
     options: TransactionWriteOptions,
   ) => Promise<TransactionWrite>;
-  deleteTransaction: (id: ObjectId) => Promise<unknown>;
+  deleteTransaction: (id: ObjectId) => Promise<TransactionWrite>;
+  lockedYearForTransaction: (id: ObjectId) => Promise<FinancialYearDoc | null>;
   findDonation: (id: ObjectId) => Promise<DonationDoc | null>;
   insertDonation: (doc: DonationDoc) => Promise<unknown>;
   replaceDonation: (doc: DonationDoc) => Promise<boolean>;
@@ -272,6 +276,10 @@ export async function editDonation(
  * Both records go together, the donation first: a voucher whose donation has
  * vanished is a line nobody can account for, while a donation whose voucher is
  * gone would print a figure the published accounts no longer hold.
+ *
+ * The voucher's year is checked before anything is deleted. A closed year
+ * refuses the removal outright, with both records left standing; checking only
+ * the transaction delete afterwards would already have taken the donation.
  */
 export async function removeDonation(
   id: ObjectId,
@@ -280,9 +288,28 @@ export async function removeDonation(
   const existing = await stores.findDonation(id);
   if (!existing) return { result: "not_found" };
 
+  const lockedYear = await stores.lockedYearForTransaction(existing.transactionId);
+  if (lockedYear) return { result: "locked", year: lockedYear };
+
   await stores.deleteDonation(id);
-  await stores.deleteTransaction(existing.transactionId);
+  const removed = await stores.deleteTransaction(existing.transactionId);
+  if (removed.result === "locked") {
+    await restoreDonation(existing, stores);
+    return removed;
+  }
+  if (removed.result === "linked_donation" || removed.result === "no_year_for_date") {
+    await restoreDonation(existing, stores);
+    return { result: "not_kept" };
+  }
   return { result: "written" };
+}
+
+async function restoreDonation(existing: DonationDoc, stores: DonationStores): Promise<void> {
+  try {
+    await stores.insertDonation(existing);
+  } catch (error) {
+    console.error("a donation removed before its voucher refused could not be restored", error);
+  }
 }
 
 /** Every contribution the office has recorded, the newest first. */
@@ -357,6 +384,12 @@ const ledgerStores: DonationStores = {
   // The donation screen owns its voucher, so the guard that keeps the finance
   // screens off one is lifted here and nowhere else.
   deleteTransaction: (id) => removeTransaction(id, { allowDonationLinked: true }),
+  lockedYearForTransaction: async (id) => {
+    const transaction = await getTransaction(id);
+    if (!transaction) return null;
+    const year = await getFinancialYear(transaction.yearId);
+    return year && yearIsClosed(year) ? year : null;
+  },
   findDonation: async (id) => (await donationCollection()).findOne({ _id: id }),
   insertDonation: async (doc) => {
     await (await donationCollection()).insertOne(doc);

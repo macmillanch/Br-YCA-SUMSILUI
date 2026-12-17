@@ -1,8 +1,20 @@
 import { ObjectId } from "mongodb";
-import { describe, expect, it } from "vitest";
-import { buildMemberDoc, initialsOf, toDirectoryRow, toPublicMember } from "@/lib/members";
+import { describe, expect, it, vi } from "vitest";
+import { buildMemberDoc, initialsOf, toDirectoryRow, toFormValues, toPublicMember } from "@/lib/members";
 import { MEMBER_SCHEMA, type MemberInput } from "@/lib/validation/members";
 import type { MemberDoc } from "@/lib/types";
+
+vi.mock("@/lib/members", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/members")>();
+  return {
+    ...actual,
+    listMembers: async () => {
+      throw new Error("database unavailable");
+    },
+  };
+});
+
+const { getCommittee } = await import("@/lib/content");
 
 const PHONE = "8731718141";
 const FATHER = "Manu Ranjan";
@@ -108,6 +120,33 @@ describe("toPublicMember", () => {
     const card = toPublicMember(doc({ photoUrl: "https://res.cloudinary.com/demo/image/upload/a.jpg" }));
     expect(card.photoUrl).toBe("https://res.cloudinary.com/demo/image/upload/a.jpg");
     expect(card.term).toBe("2026-2028");
+  });
+
+  it("never publishes a date of birth, even when contact sharing is on", () => {
+    const card = toPublicMember(doc({ dateOfBirth: "5/11/1983", showContactPublicly: true }));
+    expect(card.dateOfBirth).toBeNull();
+    expect(JSON.stringify(card)).not.toContain("5/11/1983");
+    expect(JSON.stringify(card)).not.toContain("1983");
+  });
+
+  it("keeps the date of birth in the admin form values", () => {
+    expect(toFormValues(doc({ dateOfBirth: "5/11/1983" })).dateOfBirth).toBe("5/11/1983");
+  });
+});
+
+describe("committee JSON fallback", () => {
+  it("does not publish dates of birth from the approval-order file", async () => {
+    const page = await getCommittee();
+    expect(page.state).toBe("ready");
+    const serialised = JSON.stringify(page);
+    expect(serialised).not.toContain("5/11/1983");
+    expect(serialised).not.toContain("15/12/1991");
+    if (page.state !== "ready") return;
+    for (const section of page.sections) {
+      for (const member of section.members) {
+        expect(member.dateOfBirth).toBeNull();
+      }
+    }
   });
 });
 

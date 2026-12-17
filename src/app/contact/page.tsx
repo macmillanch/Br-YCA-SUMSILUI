@@ -6,7 +6,7 @@ import { getContactDetails } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "How to reach Young Chakma Association, Sumsilui Branch — office address, phone, email and office-bearer contacts.",
+    "How to reach Br. YCA Sumsilui — office address, phone, email and office-bearer contacts.",
 };
 
 export default async function ContactPage() {
@@ -16,7 +16,7 @@ export default async function ContactPage() {
     <div className="container-page space-y-8 py-10">
       <PageHeader
         eyebrow="Get in touch"
-        title="Contact the branch"
+        title="Contact Br. YCA Sumsilui"
         description="Write to the Secretary for anything the branch handles, and to the Treasurer for a receipt or a query about the accounts."
       />
 

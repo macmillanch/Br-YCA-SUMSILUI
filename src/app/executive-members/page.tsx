@@ -6,7 +6,7 @@ import { getCommittee } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Executive members",
   description:
-    "The office-bearers of Young Chakma Association, Sumsilui Branch, and those who held these offices before them.",
+    "The office-bearers of Br. YCA Sumsilui and those who held these offices before them.",
 };
 
 export const revalidate = 300;
