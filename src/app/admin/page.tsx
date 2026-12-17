@@ -15,6 +15,8 @@ import { listUsers } from "@/lib/users";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   const store = await cookies();
   const ctx = await resolveSession(store.get(SESSION_COOKIE)?.value ?? "");

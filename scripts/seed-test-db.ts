@@ -1,9 +1,28 @@
 import "./load-env";
+import { DATABASE_BY_ENVIRONMENT } from "../src/lib/database-config";
 
-// Assign before src/lib/env is evaluated: this script always targets the test
-// database, so `npm run seed:test` needs no shell-specific env prefix, and the
-// production database can never be truncated by mistake.
-process.env.MONGODB_DB = process.env.MONGODB_DB_TEST ?? "yca_sumsilui_test";
+// Phase 4B-2 fail-closed preflight, before src/lib/env is evaluated: this
+// script always targets the explicit test binding and can never be aimed at
+// another environment's database. There is no override flag and no fallback
+// database name — a mismatched NODE_ENV or MONGODB_DATABASE stops the run
+// before anything connects.
+if (process.env.NODE_ENV && process.env.NODE_ENV !== "test") {
+  throw new Error(
+    `refusing to reset a test database under NODE_ENV=${process.env.NODE_ENV} — ` +
+      "the test seed requires NODE_ENV=test explicitly selected",
+  );
+}
+if (
+  process.env.MONGODB_DATABASE &&
+  process.env.MONGODB_DATABASE !== DATABASE_BY_ENVIRONMENT.test
+) {
+  throw new Error(
+    `refusing to reset "${process.env.MONGODB_DATABASE}" — the test seed only ever targets ` +
+      `"${DATABASE_BY_ENVIRONMENT.test}"`,
+  );
+}
+(process.env as Record<string, string | undefined>).NODE_ENV = "test";
+process.env.MONGODB_DATABASE = DATABASE_BY_ENVIRONMENT.test;
 
 const { env } = await import("../src/lib/env");
 const { ensureIndexes, getDb } = await import("../src/lib/db");
@@ -39,9 +58,10 @@ const FIXTURE_VOUCHERS = [
 ] as const;
 
 async function main() {
-  if (env.MONGODB_DB !== "yca_sumsilui_test" && !process.env.ALLOW_ANY_DB) {
+  if (env.MONGODB_DATABASE !== DATABASE_BY_ENVIRONMENT.test) {
     throw new Error(
-      `refusing to truncate "${env.MONGODB_DB}" — set MONGODB_DB_TEST to a scratch database`,
+      `refusing to truncate "${env.MONGODB_DATABASE}" — the test seed only ever targets ` +
+        `"${DATABASE_BY_ENVIRONMENT.test}"`,
     );
   }
 
@@ -113,7 +133,7 @@ async function main() {
   }
 
   console.log(
-    `test database "${env.MONGODB_DB}" reset with ${TEST_USERS.length} users, ${label} open and ${FIXTURE_VOUCHERS.length} test vouchers`,
+    `test database "${env.MONGODB_DATABASE}" reset with ${TEST_USERS.length} users, ${label} open and ${FIXTURE_VOUCHERS.length} test vouchers`,
   );
 }
 

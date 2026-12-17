@@ -6,11 +6,11 @@
 
 ## 1. Summary
 
-A public website for the Sumsilui branch of the Young Chakma Association (YCA), Mizoram — a
-Chakma community NGO whose parent body was established in 1978. The site publishes the branch's
-executive members, notices and press releases, photo gallery, work progress on projects, and its
-financial records in full public view. Office-bearers maintain all content through a
-password-protected admin area with role-based permissions.
+A public website for Br. YCA Sumsilui, an independently administered branch affiliated with the
+Young Chakma Association (YCA), Mizoram. The wider association traces its establishment to 1978.
+The site publishes the branch's executive members, notices and press releases, photo gallery, work
+progress on projects, and its financial records in full public view. Office-bearers maintain all
+content through a password-protected admin area with role-based permissions.
 
 Visually the site follows the YCA emblem — white, green and red — interpreted as a clean,
 institutional design rather than a decorated one.

@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+export const dynamic = "force-dynamic";
+
 const OFFICE_ROLES = ["registration_office"] as const;
 
 /**

@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: "Check your delegation registration status and retrieve your approved meal QR credential.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function RegistrationStatusPage({
   searchParams,
 }: {

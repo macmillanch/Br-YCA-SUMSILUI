@@ -6,6 +6,8 @@ import { READ_SETTINGS, getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "Settings", robots: { index: false } };
 
+export const dynamic = "force-dynamic";
+
 export default async function SettingsPage() {
   const ctx = await readAdminContext();
   if (!ctx) return null;

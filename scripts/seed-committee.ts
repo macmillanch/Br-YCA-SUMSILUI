@@ -43,8 +43,17 @@ async function main() {
   const url = new URL("../data/committee-2026-2028.json", import.meta.url);
   const file = FILE_SCHEMA.parse(JSON.parse(readFileSync(url, "utf8")));
 
+  // General seed scripts never target production (Phase 4B-2); the validated
+  // binding in src/lib/env.ts has already pinned the database to NODE_ENV.
+  if (env.NODE_ENV === "production") {
+    throw new Error(
+      "Refusing to seed the production database with this script. Committee members " +
+        "for production are added through the approved deployment/owner step.",
+    );
+  }
+
   console.log(`order ${file.approvalOrder} of ${file.approvedOn} — term ${file.term}`);
-  console.log(`writing into database "${env.MONGODB_DB}"`);
+  console.log(`writing into database "${env.MONGODB_DATABASE}"`);
 
   await getDb();
   await ensureIndexes();

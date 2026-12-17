@@ -1,5 +1,16 @@
 # Deployment
 
+> **Phase 4B-2 supersession note (2026-12-13):** the environment contract in
+> `docs/YCA_DATABASE_ENVIRONMENT_ARCHITECTURE.md` (§18 addendum) and
+> `docs/YCA_PHASE_4B_2_ENVIRONMENT_BINDING_REPORT.md` supersedes the older
+> steps below wherever they conflict. In particular: the variable is now
+> `MONGODB_DATABASE` (exactly `ycasumsilui_dev` / `ycasumsilui_test` /
+> `ycasumsilui_production` per `NODE_ENV`, no default, no localhost, no
+> database embedded in `MONGODB_URI`); `npm run seed` now refuses production;
+> and opening the access list to `0.0.0.0/0` is **not** the approved approach
+> (use explicit hosting egress/VPC entries). Do not follow the superseded
+> parts until the deployment phase is owner-approved.
+
 Everything outside the code, in the order that works. Nothing here is optional
 except where it says so, and the three traps worth reading twice are marked
 **Careful**.

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+export const dynamic = "force-dynamic";
+
 const MANAGE_ROLES = ["editor", "registration_office"] as const;
 
 export default async function AdminDelegateAccountsPage() {

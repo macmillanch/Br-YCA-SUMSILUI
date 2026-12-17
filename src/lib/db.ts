@@ -70,9 +70,10 @@ function connectForConfig(config: ValidatedDatabaseConfig): Promise<MongoClient>
   const client = new MongoClient(config.uri, {
     serverSelectionTimeoutMS: CONNECT_TIMEOUT_MS,
     connectTimeoutMS: CONNECT_TIMEOUT_MS,
-    // Default pool size is 1, which serialises all concurrent server-component
-    // requests (header, footer, page content). A pool of 10 allows the shell
-    // to render while data-dependent sections wait independently.
+    // Pool size 10 allows concurrent server-component requests (header, footer,
+    // page content) to share connections without serialising. This eliminates
+    // the cascading timeouts that occurred when one slow Atlas response blocked
+    // all other requests against the single connection.
     maxPoolSize: env.MONGODB_MAX_POOL_SIZE ?? 10,
   });
 

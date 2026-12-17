@@ -1,7 +1,7 @@
 # Br. YCA Sumsilui
 
-Website of the Sumsilui branch of the Young Chakma Association, Mizoram. Public
-notices, work progress, photographs and — once the branch keeps its ledger here —
+Website of Br. YCA Sumsilui, an independently administered branch affiliated with the
+Young Chakma Association (YCA), Mizoram. Public notices, work progress, photographs and — once the branch keeps its ledger here —
 financial records; an admin area for office-bearers.
 
 Live now: notices and press releases, the committee and member register, works
@@ -60,7 +60,7 @@ requests a CSS file that no longer exists and reloads in a loop with no client
 JavaScript, so no form works. Delete `.next` and restart `npm run dev` to recover.
 
 **A server left on port 3000 by a test run reads the test database.** Playwright
-starts `npm run dev` itself with `MONGODB_DB=yca_sumsilui_test`, and later runs
+starts `npm run dev` itself with `NODE_ENV=test` + `MONGODB_DATABASE=ycasumsilui_test`, and later runs
 reuse whatever is already listening — so a page can look empty of the names
 `npm run seed:committee` just recorded. Stop that server and run `npm run dev` to
 browse the database in `.env.local`.

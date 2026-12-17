@@ -19,12 +19,20 @@ async function main() {
   if (password.length < PASSWORD_MIN_LENGTH) {
     throw new Error(`SEED_ADMIN_PASSWORD must be at least ${PASSWORD_MIN_LENGTH} characters.`);
   }
-  // Both seed scripts are one keystroke apart and one of them deletes documents.
-  if (env.MONGODB_DB === "yca_sumsilui_test") {
+  // This is the general (development) seed. It requires its safe environment
+  // to be selected explicitly by the validated binding in src/lib/env.ts and
+  // never runs against the test or production databases (Phase 4B-2).
+  if (env.MONGODB_DATABASE === "ycasumsilui_test") {
     throw new Error("This is the test database. Use npm run seed:test instead.");
   }
+  if (env.NODE_ENV === "production") {
+    throw new Error(
+      "Refusing to seed the production database. Production settings and users are " +
+        "created through the approved deployment/owner step, never by this script.",
+    );
+  }
 
-  console.log(`seeding "${env.MONGODB_DB}"`);
+  console.log(`seeding "${env.MONGODB_DATABASE}"`);
   const created = await ensureIndexes();
   console.log(`  ${created.length} indexes ensured`);
 
